@@ -6,7 +6,6 @@
 </template>
 
 <script setup lang="ts">
-import type Drone from '@/engine/objects/ships/Drone';
 import useGameStore from '@/stores/gameState';
 import useUiStore from '@/stores/ui';
 import type { DroneState, Marker } from '@/types/game';

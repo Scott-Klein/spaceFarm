@@ -6,17 +6,38 @@
     @pointerdown.stop
   >
     <ul class="list-disc-none cursor-pointer">
-      <li class="px-1 py-0.5 hover:bg-white/10 transition-colors" @click="uiStore.selectMenuItem('Align')">Align to</li>
-      <li class="px-1 py-0.5 hover:bg-white/10 transition-colors">Some other idea here</li>
-      <li class="px-1 py-0.5 hover:bg-white/10 transition-colors">Another idea later</li>
-      <li class="px-1 py-0.5 hover:bg-white/10 transition-colors">And so on</li>
+      <li
+        class="px-1 py-0.5 hover:bg-white/10 transition-colors"
+        v-for="i in activeMenuItems"
+        :key="i.label"
+        @click="i.click"
+      >
+        {{ i.label }}
+      </li>
     </ul>
   </div>
 </template>
 
 <script setup lang="ts">
 import useUiStore from '@/stores/ui';
-
+import useContextMenus from './contextMenuIndex';
+import { computed } from 'vue';
 const uiStore = useUiStore();
+const { droneMenuItems, asteroidMenuItems } = useContextMenus();
 
+export interface ContextMenu {
+  click: () => void;
+  label: string;
+}
+
+const activeMenuItems = computed((): ContextMenu[] => {
+  if (uiStore.menuMarker) {
+    if (uiStore.menuMarker.label === 'Asteroid') {
+      return asteroidMenuItems;
+    } else if (uiStore.menuMarker.label === 'Drone') {
+      return droneMenuItems;
+    }
+  }
+  return [];
+});
 </script>

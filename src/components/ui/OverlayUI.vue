@@ -1,7 +1,7 @@
 <template>
   <div class="absolute inset-0 w-full h-full pointer-events-none text-white">
     <div
-      class="cursor-pointer absolute -translate-y-1/2 pointer-events-auto hover:outline outline-white/50"
+      class="cursor-pointer absolute -translate-y-1/2 pointer-events-auto hover:outline outline-white/50 overflow-hidden"
       v-for="m in gameStore.markers"
       :key="`${m.key}`"
       :style="{ left: `${m.x}px`, top: `${m.y}px` }"

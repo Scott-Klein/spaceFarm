@@ -1,5 +1,5 @@
 <template>
-  <div class="relative flex flex-1 min-h-0 w-full select-none text-white">
+  <div class="relative flex flex-1 min-h-0 w-full select-none text-white overflow-hidden">
     <canvas
       ref="canvasRef"
       touch-action="none"
