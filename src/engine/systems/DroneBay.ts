@@ -23,20 +23,28 @@ export default class DroneBay {
     }
   }
 
-  /** Spawn a drone at the owner and hand it to an AI. Null if the bay is full. */
+  /** Spawn a drone at the owner and hand it to an AI. Null if that drone isn't docked. */
   async launch(id: string): Promise<Drone | null> {
     const d = this.drones.get(id);
     if (d === undefined) return null;
+
+    // move it out of the bay before the await: a second launch of the same id while this
+    // one loads then finds nothing, instead of spawning the drone twice
+    this.drones.delete(id);
+    this.launched.set(id, d);
+
     // TODO: launch from a bay node on the owner's model rather than its centre
     d.position = { ...this.owner.position };
     d.orientation = { ...this.owner.orientation };
-  
     d.possess(new AIShipController());
-    await $game.addGameObject(d, id);
-    this.launched.set(id, d);
-    const deleted = this.drones.delete(id);
-    if (!deleted) {
-      throw new Error('Consistency error with the drone bay, attempted to remove a drone during launch that does not exist');
+
+    try {
+      await $game.addGameObject(d, id);
+    } catch (e) {
+      // spawn failed: put it back so it can be launched again
+      this.launched.delete(id);
+      this.drones.set(id, d);
+      throw e;
     }
     return d;
   }

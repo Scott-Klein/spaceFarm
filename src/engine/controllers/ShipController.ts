@@ -3,22 +3,22 @@ import type { FlightInput } from '@/engine/systems/FlightSystem';
 import type Spaceship from '@/engine/objects/ships/Spaceship';
 import { normalizeVec3, subtractVec3, type Vec3 } from '@babylonjs/lite';
 import { invertQuat, rotateVec3ByQuat } from '@/utils/extensions';
-import type { Command } from '@/types/game';
+import type { ActionCommand, ManeuverCommand } from '@/types/game';
 import type GameObject from '@/engine/core/GameObject';
-import { COMMAND_HANDLERS } from './commands';
+import { ACTION_HANDLERS, MANEUVER_HANDLERS } from './commands';
 import { clamp1 } from './commands/types';
 
-/** A UI command after the engine has looked its target key up in the object map. */
-export type ResolvedCommand = Command & { targetObject: GameObject };
+/** A maneuver after the engine has looked its target key up in the object map. */
+export type ResolvedCommand = ManeuverCommand & { targetObject: GameObject };
 
 /**
- * Shared base for anything flying a Spaceship. Owns the action slot and the frame loop;
+ * Shared base for anything flying a Spaceship. Owns the maneuver queue and the frame loop;
  * subclasses only say what they want this frame via decide().
  */
 export default abstract class ShipController extends Controller<Spaceship> {
   private commands: ResolvedCommand[] = [];
 
-  // --- action slot: shared by human + AI ---
+  // --- maneuver queue: shared by human + AI ---
 
   pushCommands(commands: ResolvedCommand[]) {
     this.commands = this.commands.concat(commands); // at the moment overwrites commands.
@@ -36,6 +36,18 @@ export default abstract class ShipController extends Controller<Spaceship> {
     return !!this.commands.length;
   }
 
+  /**
+   * Runs a one-shot action now, outside the queue, so it doesn't wait behind a maneuver.
+   * Frames keep running while it awaits; failures are only logged for now.
+   */
+  runAction(command: ActionCommand): void {
+    ACTION_HANDLERS[command.command](command, this)
+      .then((r) => {
+        if (!r.ok) console.warn(`${command.command} failed: ${r.reason}`);
+      })
+      .catch((e) => console.error(`${command.command} threw`, e));
+  }
+
   // --- the frame loop: subclasses implement decide(), not this ---
 
   update(dt: number): ControlInput | null {
@@ -49,7 +61,7 @@ export default abstract class ShipController extends Controller<Spaceship> {
     const current = this.commands[0];
     if (!current) return { flight: own };
 
-    const result = COMMAND_HANDLERS[current.command](current, this);
+    const result = MANEUVER_HANDLERS[current.command](current, this);
 
     if (result.done) {
       this.commands.shift();

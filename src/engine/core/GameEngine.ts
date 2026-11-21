@@ -81,22 +81,27 @@ export default class GameEngine {
 
   /**
    * Everything that crosses the engine/UI boundary, once per frame.
-   * In: drains the UI command queue into the player's controller (acted on next frame).
+   * In: drains the UI's action and maneuver queues into the player's controller.
+   * Actions run now; maneuvers are queued and steer from next frame.
    * Out: frame rate, player flight state, player's drones, screen markers.
    */
   private updateInterface(deltaTime: number): void {
-    const commands = this.gameUi.drainCommandQueue();
-
-    // copy into plain objects: the store's are reactive proxies, and a GameObject assigned
-    // onto one comes back out proxied. Commands whose target is gone are dropped.
-    const resolved = commands.flatMap((c) => {
-      const targetObject = c.target ? this.gameObjects.get(c.target) : undefined;
-      return targetObject ? [{ ...c, targetObject }] : [];
-    });
+    const actions = this.gameUi.drainActions();
+    const maneuvers = this.gameUi.drainManeuvers();
 
     const playerController = this.player?.getController();
     if (playerController instanceof ShipController) {
-      // have the controller swallow the commands.
+      // copy into plain objects: the store's are reactive proxies, and a GameObject assigned
+      // onto one comes back out proxied.
+
+      // actions find their own target (a docked drone isn't in gameObjects yet)
+      for (const a of actions) playerController.runAction({ ...a });
+
+      // maneuvers whose target is gone are dropped
+      const resolved = maneuvers.flatMap((m) => {
+        const targetObject = m.target ? this.gameObjects.get(m.target) : undefined;
+        return targetObject ? [{ ...m, targetObject }] : [];
+      });
       playerController.pushCommands(resolved);
     }
 

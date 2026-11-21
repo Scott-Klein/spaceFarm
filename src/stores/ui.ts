@@ -1,7 +1,7 @@
 import { ref } from 'vue';
 import { defineStore } from 'pinia';
 import type { Vec2 } from '@babylonjs/lite';
-import type { CommandType, Marker } from '@/types/game';
+import type { ActionType, ManeuverType, Marker } from '@/types/game';
 import useGameStore from './gameState';
 
 const useUiStore = defineStore('ui', () => {
@@ -21,13 +21,15 @@ const useUiStore = defineStore('ui', () => {
     menuMarker.value = null;
   };
 
-  const selectMenuItem = (command: CommandType) => {
-    if (menuMarker.value) {
-      gameState.pushCommand(menuMarker.value?.key, command)
-    }
-
+  const selectManeuver = (command: ManeuverType) => {
+    if (menuMarker.value) gameState.pushManeuver(menuMarker.value.key, command);
     contextMenuOpen.value = false;
-  }
+  };
+
+  const selectAction = (command: ActionType) => {
+    if (menuMarker.value) gameState.pushAction(menuMarker.value.key, command);
+    contextMenuOpen.value = false;
+  };
 
   
 
@@ -37,7 +39,8 @@ const useUiStore = defineStore('ui', () => {
     openMenu,
     closeMenu,
     menuMarker,
-    selectMenuItem
+    selectManeuver,
+    selectAction,
   };
 });
 

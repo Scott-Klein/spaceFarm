@@ -10,11 +10,19 @@ export interface PlayerState {
   yaw: number;
 }
 
+// Commands the UI can send. Maneuvers steer the ship every frame until done;
+// actions run once and succeed or fail. Each has its own queue in the game store.
+export type ManeuverType = 'ALIGN' | 'ORBIT';
+export type ActionType = 'LAUNCH' | 'RECOVER';
 
-export type CommandType = 'Align';
-export interface Command {
+export interface ManeuverCommand {
   target?: string;
-  command:  CommandType // more commands here as needed when the ui ideas come through
+  command: ManeuverType;
+}
+
+export interface ActionCommand {
+  target?: string;
+  command: ActionType;
 }
 
 export type CameraMode = 'free' | 'follow';
@@ -23,7 +31,7 @@ export interface Marker {
   y: number;
   label: string;
   distance: number;
-  key: string
+  key: string;
 }
 
 /** Snapshot of one of the player's drones, written by the engine every frame. */

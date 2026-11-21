@@ -9,12 +9,12 @@ export interface ContextMenu {
 const useContextMenus = () => {
   const uiStore = useUiStore();
   const asteroidMenuItems: ContextMenu[] = [
-    { click: () => uiStore.selectMenuItem('Align'), label: 'Align to' },
+    { click: () => uiStore.selectManeuver('ALIGN'), label: 'Align to' },
     { click: () => {}, label: 'Orbit' },
   ];
 
   const droneMenuItems = [
-    { click: () => { }, label: 'Launch' },
+    { click: () => uiStore.selectAction('LAUNCH'), label: 'Launch' },
     { click: () => { }, label: 'Recover'}
   ]
   return {

@@ -1,6 +1,15 @@
 import { defineStore } from 'pinia';
 import { ref } from 'vue';
-import type { CameraMode, Command, CommandType, DroneState, Marker, PlayerState } from '@/types/game';
+import type {
+  ActionCommand,
+  ActionType,
+  CameraMode,
+  DroneState,
+  ManeuverCommand,
+  ManeuverType,
+  Marker,
+  PlayerState,
+} from '@/types/game';
 import type Drone from '@/engine/objects/ships/Drone';
 
 /**
@@ -19,7 +28,8 @@ const useGameStore = defineStore('game', () => {
     yaw: 0,
   });
 
-  const commandQueue = ref<Command[]>([])
+  const maneuverQueue = ref<ManeuverCommand[]>([]);
+  const actionQueue = ref<ActionCommand[]>([]);
   const drones = ref<DroneState[]>([]);
   const markers = ref<Marker[]>([]);
 
@@ -46,15 +56,24 @@ const useGameStore = defineStore('game', () => {
     drones.value = [...(bayDrones ?? [])].map(([key, drone]) => toDroneState(key, drone));
   }
 
-  const pushCommand = (key: string, command: CommandType) => {
-    commandQueue.value.push({target: key, command})
+  const pushManeuver = (key: string, command: ManeuverType) => {
+    maneuverQueue.value.push({ target: key, command });
   }
 
-  const drainCommandQueue = (): Command[] => {
-    const commands = commandQueue.value;
-    commandQueue.value = [];
+  const pushAction = (key: string, command: ActionType) => {
+    actionQueue.value.push({ target: key, command });
+  }
 
-    return commands;
+  const drainManeuvers = (): ManeuverCommand[] => {
+    const maneuvers = maneuverQueue.value;
+    maneuverQueue.value = [];
+    return maneuvers;
+  }
+
+  const drainActions = (): ActionCommand[] => {
+    const actions = actionQueue.value;
+    actionQueue.value = [];
+    return actions;
   }
 
   const updatePlayerOrientation = (pitch: number, roll: number, yaw: number) => {
@@ -96,8 +115,10 @@ const useGameStore = defineStore('game', () => {
     updatePlayerState,
     setCameraMode,
     toggleCameraMode,
-    pushCommand,
-    drainCommandQueue
+    pushManeuver,
+    pushAction,
+    drainManeuvers,
+    drainActions,
   };
 });
 
