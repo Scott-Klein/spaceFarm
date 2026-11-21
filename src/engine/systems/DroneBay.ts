@@ -1,6 +1,7 @@
 import Drone from '@/engine/objects/ships/Drone';
 import type Spaceship from '@/engine/objects/ships/Spaceship';
 import AIShipController from '../controllers/AIShipController';
+import ShipController from '../controllers/ShipController';
 
 /** Hangar for a ship's drones: owns the list, launches and recalls them. */
 export default class DroneBay {
@@ -50,11 +51,24 @@ export default class DroneBay {
   }
 
   /** TODO: fly back and dock. Needs a GameEngine.removeGameObject to despawn on arrival. */
-  recall(drone: Drone): void {
-    void drone;
+  async recall(id: string): Promise<Drone | null> {
+    const d = this.drones.get(id);
+    if (d === undefined) return null;
+
+    const dc = d.getController();
+    if (dc instanceof ShipController) {
+      // push an align command and make sure thrust is positvie so we fly back to the ship.
+      // also i guess queue up a recover action so that the drone deletes/moves itself into the launch bay again when
+      // close enough
+      // im gonig to bed good luck future self.
+      //dc.pushCommands()
+    }
+
+    // rest of it all, dont know what goes here yet
+    return d;
   }
 
-  /** Every drone this ship owns, docked first, then launched. */
+  /** Every drone this ship owns, docked, launched. */
   getDrones(): ReadonlyMap<string, Drone> {
     const m = new Map([...this.drones, ...this.launched])
     return m;

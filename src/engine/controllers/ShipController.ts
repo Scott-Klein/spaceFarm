@@ -15,7 +15,7 @@ export type ResolvedCommand = ManeuverCommand & { targetObject: GameObject };
  * Shared base for anything flying a Spaceship. Owns the maneuver queue and the frame loop;
  * subclasses only say what they want this frame via decide().
  */
-export default abstract class ShipController extends Controller<Spaceship> {
+export default abstract class ShipController<T extends Spaceship = Spaceship> extends Controller<T> {
   private commands: ResolvedCommand[] = [];
 
   // --- maneuver queue: shared by human + AI ---

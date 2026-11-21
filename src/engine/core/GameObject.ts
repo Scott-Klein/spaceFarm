@@ -8,7 +8,7 @@ export default abstract class GameObject {
   public orientation: Quat;   // was rotation: Vector3
   protected disposed = false;
   public isPlayer = false;
-  private controller: Controller | null = null;
+  private controller: Controller<this> | null = null;
   private lastInput: ControlInput | null = null;
   protected label = 'ERROR_EMPTY_DISPLAY_LABEL';
   public hideFromInterface = false;
@@ -47,7 +47,7 @@ export default abstract class GameObject {
   }
 
   // Controller possession system
-  possess(controller: Controller): void {
+  possess(controller: Controller<this>): void {
     this.controller = controller;
     controller.possess(this);
   }
@@ -59,7 +59,7 @@ export default abstract class GameObject {
     }
   }
 
-  getController(): Controller | null {
+  getController(): Controller<this> | null {
     return this.controller;
   }
 
