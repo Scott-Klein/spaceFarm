@@ -95,14 +95,13 @@ export default class SceneBuilder {
    * Create the player-controlled spaceship
    */
   private async createPlayerShip(): Promise<void> {
-    const playerShip = new Spaceship('/models/MilCap2.glb', [0.2, 0.6, 1], 'local');
+    const playerShip = new Spaceship('/models/MilCap2.glb', [0.2, 0.6, 1]);
     playerShip.position = { x: 25500, y: 0, z: 0 };
 
     const humanController = new HumanShipController(this.gameEngine.getInputManager());
     playerShip.possess(humanController);
     // create() must finish first: light group setup needs the meshes
     await this.gameEngine.addPlayerObject(playerShip);
-    this.gameEngine.lightSystem.RegisterGroup(playerShip, 'local');
 
     // TODO: temporary, just so the drone window has something to show
     playerShip.droneBay = new DroneBay(playerShip, 4);

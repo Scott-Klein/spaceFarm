@@ -31,7 +31,9 @@ export default class Spaceship extends RenderableObject {
 
   constructor(modelPath: string, color: Vec3Tuple, lightGroupId: string = '') {
     super();
-    this.lightGroupId = lightGroupId;
+    // all ships should show up in the local light group
+    // unless they're HUGE and far away. we can override if we want.
+    this.lightGroupId = lightGroupId || 'local';
     this.modelPath = modelPath;
     this.color = color;
     this.flightSystem = new FlightSystem();
@@ -44,6 +46,7 @@ export default class Spaceship extends RenderableObject {
   async create(overrideKey?: string): Promise<string> {
     await super.create();
     this.createDefaultEngineNodes();
+    $game.lightSystem.RegisterGroup(this, this.lightGroupId);
     return `${this.getLabel()}:${overrideKey || crypto.randomUUID()}`
   }
 
