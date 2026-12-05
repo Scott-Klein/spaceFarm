@@ -23,7 +23,7 @@ export interface DroneSpec {
 }
 
 export const DRONE_SPECS = {
-  'mining': { model: '', color: [0.9, 0.7, 0.2], maxHealth: 100, cargoCapacity: 50 },
+  'mining': { model: '/models/drone.mining.glb', color: [0.9, 0.7, 0.2], maxHealth: 100, cargoCapacity: 50 },
 } as const satisfies Record<string, DroneSpec>;
 
 export type DroneType = keyof typeof DRONE_SPECS;
