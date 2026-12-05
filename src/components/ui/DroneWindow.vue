@@ -1,7 +1,8 @@
 <template>
   <div class="fixed top-18 right-8 bg-slate-800 text-white">
-    <p>drones: {{ game.drones.length }}</p>
-    <p @contextmenu.prevent.stop="openMenu($event, d)" v-for="d in game.drones" :key="d.key">{{ d.type }} hp:{{ d.health }} cargo:{{ d.cargo }}</p>
+    <p>drones: {{ game.launchedDrones.length + game.dockedDrones.length }}</p>
+    <p @contextmenu.prevent.stop="openMenu($event, d)" v-for="d in game.launchedDrones" :key="d.key">{{ d.type }} hp:{{ d.health }} cargo:{{ d.cargo }} LAUNCHED</p>
+        <p @contextmenu.prevent.stop="openMenu($event, d)" v-for="d in game.dockedDrones" :key="d.key">{{ d.type }} hp:{{ d.health }} cargo:{{ d.cargo }} DOCKED</p>
   </div>
 </template>
 

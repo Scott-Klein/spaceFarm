@@ -125,7 +125,8 @@ export default class GameEngine {
     }
 
     if (this.player?.droneBay?.getDrones()) {
-      this.gameUi.updateDrones(this.player.droneBay.getDrones());
+      this.gameUi.updateDockedDrones(this.player.droneBay.getParkedDrones())
+      this.gameUi.updateLaunchedDrones(this.player.droneBay.getLaunchedDrones());
     }
 
     this.gameUi.markers = [];

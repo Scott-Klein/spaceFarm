@@ -30,7 +30,9 @@ const useGameStore = defineStore('game', () => {
 
   const maneuverQueue = ref<ManeuverCommand[]>([]);
   const actionQueue = ref<ActionCommand[]>([]);
-  const drones = ref<DroneState[]>([]);
+  const dockedDrones = ref<DroneState[]>([]);
+  const launchedDrones = ref<DroneState[]>([]);
+
   const markers = ref<Marker[]>([]);
 
   const frameRate = ref<string>();
@@ -51,9 +53,26 @@ const useGameStore = defineStore('game', () => {
     player.value.throttle = throttle;
   }
 
-  /** Snapshot a bay's drones (keyed by engine object key) into UI-friendly state. */
-  const updateDrones = (bayDrones: ReadonlyMap<string, Drone>) => {
-    drones.value = [...(bayDrones ?? [])].map(([key, drone]) => toDroneState(key, drone));
+  const droneMapToDroneState = (whateverMap: ReadonlyMap<string, Drone>): DroneState[] => {
+        const v: DroneState[] = [];
+
+    for (const [key, drone] of whateverMap) {
+      v.push({
+        key: key,
+        type: drone.droneType,
+        health: drone.health,
+        cargo: drone.cargo
+      })
+    }
+    return v;
+  }
+
+  const updateDockedDrones = (d: ReadonlyMap<string, Drone>) => {
+    dockedDrones.value = droneMapToDroneState(d);
+  }
+
+  const updateLaunchedDrones = (d: ReadonlyMap<string, Drone>) => {
+    launchedDrones.value = droneMapToDroneState(d);
   }
 
   const pushManeuver = (key: string, command: ManeuverType) => {
@@ -106,8 +125,10 @@ const useGameStore = defineStore('game', () => {
     cameraMode,
     frameRate,
     markers,
-    drones,
-    updateDrones,
+    launchedDrones,
+    dockedDrones,
+    updateDockedDrones,
+    updateLaunchedDrones,
     updatePlayerSpeed,
     updatePlayerMaxSpeed,
     updatePlayerThrottle,
@@ -120,13 +141,6 @@ const useGameStore = defineStore('game', () => {
     drainManeuvers,
     drainActions,
   };
-});
-
-const toDroneState = (key: string, drone: Drone): DroneState => ({
-  key,
-  type: drone.droneType,
-  health: drone.health,
-  cargo: drone.cargo,
 });
 
 export default useGameStore;
