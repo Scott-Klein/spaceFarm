@@ -95,7 +95,7 @@ export default class SceneBuilder {
    * Create the player-controlled spaceship
    */
   private async createPlayerShip(): Promise<void> {
-    const playerShip = new Spaceship('/models/MilCap2.glb', [0.2, 0.6, 1]);
+    const playerShip = new Spaceship({modelPath: '/models/MilCap2.glb', color: [0.2,0.6,1]})
     playerShip.position = { x: 25500, y: 0, z: 0 };
 
     const humanController = new HumanShipController(this.gameEngine.getInputManager());

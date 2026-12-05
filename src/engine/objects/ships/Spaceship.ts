@@ -20,8 +20,16 @@ import { toDegrees } from '@/utils/extensions';
 // type-only: a runtime import would cycle Spaceship -> DroneBay -> Drone -> Spaceship
 import type DroneBay from '@/engine/systems/DroneBay';
 
+export interface SpaceShipConfig {
+  modelPath?: string;
+  color?: Vec3Tuple;
+  lightGroupId?: string;
+  scale?: number;
+}
+
 export default class Spaceship extends RenderableObject {
   private color: Vec3Tuple;
+  private scale: number;
   // must be known before create() runs; prepareMeshes stamps it on every mesh
   private lightGroupId: string;
   private flightSystem: FlightSystem;
@@ -29,13 +37,14 @@ export default class Spaceship extends RenderableObject {
   public droneBay: DroneBay | null = null;
   protected engineNodes: TransformNode[] = [];
 
-  constructor(modelPath: string, color: Vec3Tuple, lightGroupId: string = '') {
+  constructor(config: SpaceShipConfig) {
     super();
     // all ships should show up in the local light group
     // unless they're HUGE and far away. we can override if we want.
-    this.lightGroupId = lightGroupId || 'local';
-    this.modelPath = modelPath;
-    this.color = color;
+    this.lightGroupId = config.lightGroupId || 'local';
+    this.modelPath = config.modelPath || '';
+    this.color = config.color || [0.5, 0.0, 0.5];
+    this.scale = config.scale || 1;
     this.flightSystem = new FlightSystem();
   }
 
@@ -57,9 +66,11 @@ export default class Spaceship extends RenderableObject {
     material.diffuseColor = this.color;
     material.specularColor = [0.2, 0.2, 0.2];
     for (const m of meshes) {
+      m.scaling.set(this.scale, this.scale, this.scale)
       m.material = material;
       m.receiveShadows = true;
       // light include/exclude filtering matches on mesh id
+      // the below could be a bug, what the fuck is this shit. Investigate later.
       if (this.lightGroupId) m.id = this.lightGroupId;
     }
   }

@@ -12,7 +12,7 @@ export default class Drone extends Spaceship {
 
   constructor(type: DroneType, mothership: Spaceship, id: string) {
     const spec = DRONE_SPECS[type];
-    super(spec.model, spec.color);
+    super({ modelPath: spec.model, color: spec.color, scale: spec.scale });
     this.droneType = type;
     this.health = spec.maxHealth;
     this.mothership = mothership;
