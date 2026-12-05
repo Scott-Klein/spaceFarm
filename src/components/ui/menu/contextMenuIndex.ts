@@ -15,7 +15,7 @@ const useContextMenus = () => {
 
   const droneMenuItems = [
     { click: () => uiStore.selectAction('LAUNCH'), label: 'Launch' },
-    { click: () => { }, label: 'Recover'}
+    { click: () => uiStore.selectManeuver('RECOVER'), label: 'Recover'}
   ]
   return {
     asteroidMenuItems,

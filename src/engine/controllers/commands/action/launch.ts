@@ -1,4 +1,4 @@
-import type { ActionHandler } from './types';
+import type { ActionHandler } from '../types';
 
 /** Launch a docked drone. command.target is its key in the ship's drone bay. */
 const launch: ActionHandler = async (command, controller) => {

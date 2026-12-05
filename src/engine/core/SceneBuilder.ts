@@ -1,6 +1,5 @@
 import GameEngine from './GameEngine';
 import Spaceship from '@/engine/objects/ships/Spaceship';
-import AIController from '@/engine/controllers/AIController';
 import useLogStore from '@/stores/logs';
 import SpaceStation from '@/engine/objects/stations/SpaceStation';
 import {
@@ -10,7 +9,6 @@ import {
   createStandardMaterial,
   createTexture2DFromExternalImage,
   type Vec3,
-  type Vec3Tuple,
 } from '@babylonjs/lite';
 import MathBro from '@/utils/MathBro';
 import Planet from '@/engine/objects/Planet';
@@ -40,14 +38,13 @@ export default class SceneBuilder {
    * Build the complete game scene with default or custom configuration
    */
   async buildScene(config: SceneConfig = {}): Promise<void> {
-    const { asteroidCount = 15, spaceRadius = 41420, aiShipCount = 15 } = config;
+    const { asteroidCount = 15, spaceRadius = 41420 } = config;
     $scene.clearColor = { r: 0.01, g: 0.04, b: 0.04, a: 1 };
     const light = createHemisphericLight([1, 1, 1], 0.001);
     addToScene($scene, light);
     // player first: it creates the 'local' light group the asteroids join
     await this.createPlayerShip();
     await this.createAsteroidField(asteroidCount, spaceRadius);
-    await this.createAIShips(aiShipCount);
     await this.createSpaceStation();
     this.createPlanet();
     // not awaited on purpose: the sky arrives whenever the worker is done
@@ -118,54 +115,6 @@ export default class SceneBuilder {
     planetObj.position = { x: 0, y: 0, z: -95400 };
     await this.gameEngine.addGameObject(planetObj)
     this.gameEngine.lightSystem.RegisterGroup(planetObj, 'planet');
-  }
-
-  /**
-   * Create AI-controlled spaceships with different behaviors
-   */
-  private async createAIShips(count: number): Promise<void> {
-    type Behavior = 'follow' | 'idle' | 'patrol';
-    const configs: { id: string; pos: Vec3; color: Vec3Tuple; behavior: Behavior }[] = [
-      {
-        id: 'ai-1',
-        pos: { x: 10, y: 0, z: 5 },
-        color: [1, 0.2, 0.2],
-        behavior: 'patrol' as const,
-      },
-      {
-        id: 'ai-2',
-        pos: { x: -8, y: 0, z: -10 },
-        color: [0.2, 1, 0.2],
-        behavior: 'follow' as const,
-      },
-      {
-        id: 'ai-3',
-        pos: { x: 5, y: 0, z: -15 },
-        color: [1, 1, 0.2],
-        behavior: 'idle' as const,
-      },
-    ];
-
-    for (let i = 0; i < Math.min(count, configs.length); i++) {
-      const config = configs[i];
-      if (!config) continue;
-
-      const aiShip = new Spaceship('', config.color);
-      aiShip.position = config.pos;
-
-      const aiController = new AIController(config.behavior);
-
-      // If follow behavior, set target to player
-      if (config.behavior === 'follow') {
-        const playerShip = this.gameEngine.getPlayer();
-        if (playerShip) {
-          aiController.setTarget(playerShip);
-        }
-      }
-
-      aiShip.possess(aiController);
-      await this.gameEngine.addGameObject(aiShip);
-    }
   }
 
   private async createSpaceStation(): Promise<void> {

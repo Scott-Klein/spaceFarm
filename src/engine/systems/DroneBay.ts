@@ -1,7 +1,7 @@
 import Drone from '@/engine/objects/ships/Drone';
 import type Spaceship from '@/engine/objects/ships/Spaceship';
 import AIShipController from '../controllers/AIShipController';
-import ShipController from '../controllers/ShipController';
+import ShipController, { type ResolvedCommand } from '../controllers/ShipController';
 
 /** Hangar for a ship's drones: owns the list, launches and recalls them. */
 export default class DroneBay {
@@ -57,6 +57,12 @@ export default class DroneBay {
 
     const dc = d.getController();
     if (dc instanceof ShipController) {
+      const sc = dc as ShipController<Drone>;
+      const align: ResolvedCommand = {
+        command: 'ALIGN',
+        targetObject: d.getMothership()
+      }
+      sc.pushCommands([align])
       // push an align command and make sure thrust is positvie so we fly back to the ship.
       // also i guess queue up a recover action so that the drone deletes/moves itself into the launch bay again when
       // close enough

@@ -1,7 +1,8 @@
 import type { FlightInput } from '@/engine/systems/FlightSystem';
 import type Spaceship from '../objects/ships/Spaceship';
-import { type ControlInput } from './Controller';
-import ShipController from './ShipController';
+import ShipController, { type ResolvedCommand } from './ShipController';
+import type { ActionCommand } from '@/types/game';
+import Drone from '../objects/ships/Drone';
 
 /**
  * AI pilot. Drives the ship the same way the player's UI does: by pushing commands.
@@ -14,8 +15,19 @@ export default class AIShipController<T extends Spaceship = Spaceship> extends S
     return { thrust: 0 };
   }
 
-  update(_dt: number): ControlInput | null {
-    return null;
+  protected onCommandDone(command: ResolvedCommand): void {
+    if (command.command === 'RECOVER') {
+      // lets run the action for recover now we're close enough to be recovered
+      // generate an action
+      const d = this.getControlledObject();
+      if (d instanceof Drone) {
+        const recover: ActionCommand = {
+          command: 'RECOVER',
+          target: d.id,
+        };
+        this.runAction(recover);
+      }
+    }
   }
 }
 

@@ -12,7 +12,7 @@ export interface PlayerState {
 
 // Commands the UI can send. Maneuvers steer the ship every frame until done;
 // actions run once and succeed or fail. Each has its own queue in the game store.
-export type ManeuverType = 'ALIGN' | 'ORBIT';
+export type ManeuverType = 'ALIGN' | 'ORBIT' | 'RECOVER';
 export type ActionType = 'LAUNCH' | 'RECOVER';
 
 export interface ManeuverCommand {

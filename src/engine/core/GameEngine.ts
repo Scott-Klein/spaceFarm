@@ -91,13 +91,11 @@ export default class GameEngine {
 
     const playerController = this.player?.getController();
     if (playerController instanceof ShipController) {
-      // copy into plain objects: the store's are reactive proxies, and a GameObject assigned
-      // onto one comes back out proxied.
-
       // actions find their own target (a docked drone isn't in gameObjects yet)
-      for (const a of actions) playerController.runAction({ ...a });
+      for (const a of actions) playerController.runAction(a);
 
-      // maneuvers whose target is gone are dropped
+      // maneuvers whose target is gone are dropped. Copy into plain objects: the store's are
+      // reactive proxies, and a GameObject assigned onto one comes back out proxied.
       const resolved = maneuvers.flatMap((m) => {
         const targetObject = m.target ? this.gameObjects.get(m.target) : undefined;
         return targetObject ? [{ ...m, targetObject }] : [];
