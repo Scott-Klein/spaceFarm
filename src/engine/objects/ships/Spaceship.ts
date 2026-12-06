@@ -46,7 +46,7 @@ export default class Spaceship extends RenderableObject {
     this.modelPath = spec.model || '';
     this.color = spec.color || [0.5, 0.0, 0.5];
     this.scale = spec.scale || 1;
-    this.flightSystem = new FlightSystem();
+    this.flightSystem = new FlightSystem({maxThrust: spec.maxThrust, mass: spec.mass});
   }
 
   override getController(): ShipController<this> {

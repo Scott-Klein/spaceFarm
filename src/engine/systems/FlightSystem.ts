@@ -14,6 +14,9 @@ const TUNE_ROTATION_DRAG = 0.99;
 const TUNE_ROTATIONAL_INTERTIA = 1;
 const TUNE_THRUST = 0.1;
 
+const DEFAULT_MAX_THRUST = 1;
+const DEFAULT_MASS = 1000;
+
 export default class FlightSystem {
   // Physics properties
   private velocity: Vec3 = vec3(0,0,0);
@@ -21,11 +24,11 @@ export default class FlightSystem {
   private orientation: Quat = quatIdentity();
 
   // Flight characteristics
-  private maxThrust: number = 1;
+  private maxThrust: number = DEFAULT_MAX_THRUST;
   private currentThrust: number = 0;
 
   // Inertia properties
-  private _mass: number = 1000.0;
+  private _mass: number = DEFAULT_MASS;
   private rotationalInertia: number = 145.0; // Resistance to rotation changes
 
   // Drag and stability

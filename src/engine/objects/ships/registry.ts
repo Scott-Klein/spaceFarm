@@ -10,7 +10,7 @@ export interface ShipSpec {
 
 
 export const SHIP_SPECS = {
-  'capital': { model: '/models/MilCap2.glb', color:[0.2, 0.6, 1], mass: 5000, maxThrust: 1 },
+  'capital': { model: '/models/MilCap2.glb', color:[0.2, 0.6, 1], mass: 3000, maxThrust: 1 },
   'debug': { model: '/models/Int1.glb', color: [1, 0.2, 0.2], mass: 200, maxThrust: 1 },
 } as const satisfies Record<string, ShipSpec>;
 
