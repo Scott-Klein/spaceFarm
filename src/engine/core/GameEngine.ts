@@ -213,6 +213,16 @@ export default class GameEngine {
     return this.cameraController;
   }
 
+  getObject(key: string): GameObject {
+    const go = this.gameObjects.get(key);
+
+    if (go) {
+      return go;
+    }
+
+    throw new Error('fucken hell.')
+  }
+
   /**
    * Register a callback to receive state updates every frame
    * This is how the game engine pushes data to the UI store (Game → UI)

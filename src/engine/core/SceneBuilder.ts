@@ -16,6 +16,7 @@ import { makeStarMapBitmap } from '@/engine/stars/makeStarMapBitmap';
 import Asteroid from '@/engine/objects/resources/Asteroid';
 import HumanShipController from '@/engine/controllers/HumanShipController';
 import DroneBay from '@/engine/systems/DroneBay';
+import { SHIP_SPECS } from '../objects/ships/registry';
 
 export interface SceneConfig {
   asteroidCount?: number;
@@ -95,7 +96,7 @@ export default class SceneBuilder {
    * Create the player-controlled spaceship
    */
   private async createPlayerShip(): Promise<void> {
-    const playerShip = new Spaceship({modelPath: '/models/MilCap2.glb', color: [0.2,0.6,1]})
+    const playerShip = new Spaceship(SHIP_SPECS['capital'])
     playerShip.position = { x: 25500, y: 0, z: 0 };
 
     const humanController = new HumanShipController(this.gameEngine.getInputManager());

@@ -12,7 +12,7 @@ const recover: ManeuverHandler = (command, controller) => {
   if (!(drone instanceof Drone)) throw new Error('Only a drone can recover!');
   const target = drone.getMothership();
   const { flight } = align({ ...command, targetObject: target }, controller);
-
+  
   const thrust = controller.angleTo(target.position) < THRUST_CONE ? 1 : 0;
 
   const arrived = distance(drone.position, target.position) < RECOVER_RANGE;

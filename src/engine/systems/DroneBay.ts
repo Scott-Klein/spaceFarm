@@ -56,12 +56,21 @@ export default class DroneBay {
     this.launched.delete(id);
 
     await $game.removeGameObject(id);
+
+    // have to find out if the camera is attached to the drone
+
+    const cam = $game.getCameraController();
+    if (cam.getTarget()?.getObjectKey() === d.getObjectKey()) {
+      // the camera has this drone, we should just attach back to the player ship
+      // otherwise the camera will be stuck until retargeted.
+      cam.setTarget($game.getPlayer());
+    }
     return d;
   }
 
   /** Every drone this ship owns, docked, launched. */
   getDrones(): ReadonlyMap<string, Drone> {
-    const m = new Map([...this.parked, ...this.launched])
+    const m = new Map([...this.parked, ...this.launched]);
     return m;
   }
 

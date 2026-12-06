@@ -20,12 +20,12 @@ import { toDegrees } from '@/utils/extensions';
 // type-only: a runtime import would cycle Spaceship -> DroneBay -> Drone -> Spaceship
 import type DroneBay from '@/engine/systems/DroneBay';
 import type ShipController from '@/engine/controllers/ShipController';
+import type { ShipSpec } from './registry';
 
 export interface SpaceShipConfig {
   modelPath?: string;
   color?: Vec3Tuple;
   lightGroupId?: string;
-  scale?: number;
 }
 
 export default class Spaceship extends RenderableObject {
@@ -38,14 +38,14 @@ export default class Spaceship extends RenderableObject {
   public droneBay: DroneBay | null = null;
   protected engineNodes: TransformNode[] = [];
 
-  constructor(config: SpaceShipConfig) {
+  constructor(spec: ShipSpec) {
     super();
     // all ships should show up in the local light group
     // unless they're HUGE and far away. we can override if we want.
-    this.lightGroupId = config.lightGroupId || 'local';
-    this.modelPath = config.modelPath || '';
-    this.color = config.color || [0.5, 0.0, 0.5];
-    this.scale = config.scale || 1;
+    this.lightGroupId = 'local';
+    this.modelPath = spec.model || '';
+    this.color = spec.color || [0.5, 0.0, 0.5];
+    this.scale = spec.scale || 1;
     this.flightSystem = new FlightSystem();
   }
 

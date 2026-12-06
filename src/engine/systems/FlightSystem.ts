@@ -21,11 +21,11 @@ export default class FlightSystem {
   private orientation: Quat = quatIdentity();
 
   // Flight characteristics
-  private maxThrust: number = 15;
+  private maxThrust: number = 1;
   private currentThrust: number = 0;
 
   // Inertia properties
-  private _mass: number = 100.0;
+  private _mass: number = 1000.0;
   private rotationalInertia: number = 145.0; // Resistance to rotation changes
 
   // Drag and stability

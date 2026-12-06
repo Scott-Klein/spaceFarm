@@ -1,19 +1,14 @@
 import Spaceship from '@/engine/objects/ships/Spaceship';
-import { DRONE_SPECS, type DroneType } from '@/engine/objects/ships/registry';
+import { type ShipSpec } from '@/engine/objects/ships/registry';
 import { createBox, type Mesh } from '@babylonjs/lite';
 
 /** A small ship launched from, and owned by, another ship's DroneBay. */
 export default class Drone extends Spaceship {
-  readonly droneType: DroneType;
-  health: number;
   cargo = 0;
   private mothership: Spaceship;
 
-  constructor(type: DroneType, mothership: Spaceship) {
-    const spec = DRONE_SPECS[type];
-    super({ modelPath: spec.model, color: spec.color, scale: spec.scale });
-    this.droneType = type;
-    this.health = spec.maxHealth;
+  constructor(spec: ShipSpec, mothership: Spaceship) {
+    super(spec);
     this.mothership = mothership;
   }
 
