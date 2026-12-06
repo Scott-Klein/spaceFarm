@@ -40,7 +40,6 @@ export default class RenderableObject extends GameObject {
       meshes = this.createMeshes();
     }
 
-    if (this.disposed) return key; // just in case theres a race
 
     if (this.mesh.length) {
       for (const m of this.mesh) removeFromScene($scene, m);

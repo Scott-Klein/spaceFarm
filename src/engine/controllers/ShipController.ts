@@ -65,7 +65,6 @@ export default abstract class ShipController<T extends Spaceship = Spaceship> ex
 
     if (result.done) {
       this.commands.shift();
-      this.onCommandDone(current);
     }
 
     // command steers; anything it leaves undefined falls back to the subclass's input

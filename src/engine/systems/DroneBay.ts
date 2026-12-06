@@ -1,7 +1,6 @@
 import Drone from '@/engine/objects/ships/Drone';
 import type Spaceship from '@/engine/objects/ships/Spaceship';
 import AIShipController from '../controllers/AIShipController';
-import ShipController, { type ResolvedCommand } from '../controllers/ShipController';
 
 /** Hangar for a ship's drones: owns the list, launches and recalls them. */
 export default class DroneBay {

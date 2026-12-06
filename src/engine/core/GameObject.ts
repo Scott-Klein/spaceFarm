@@ -7,7 +7,6 @@ export default abstract class GameObject {
   public position: Vec3;
   public orientation: Quat;   // was rotation: Vector3
   private readonly id: string; // this will form portion of the objectKey, so like Drone:3124ab- etc yadda yadda
-  protected disposed = false;
   public isPlayer = false;
   private controller: Controller<this> | null = null;
   private lastInput: ControlInput | null = null;
@@ -75,8 +74,6 @@ export default abstract class GameObject {
 
   // very strong suggestion: I'll make this abstract some day, maybe??? Maybe not. But maybe!
   dispose(): void {
-    if (this.disposed) return;
-    this.disposed = true;
     // nothing to do here yet, but if game objects need to hold resources
     // they'll get disposed of here, sub classes should implement dispose and call super.dispose()
   }
