@@ -19,6 +19,7 @@ import {
 import { toDegrees } from '@/utils/extensions';
 // type-only: a runtime import would cycle Spaceship -> DroneBay -> Drone -> Spaceship
 import type DroneBay from '@/engine/systems/DroneBay';
+import type ShipController from '@/engine/controllers/ShipController';
 
 export interface SpaceShipConfig {
   modelPath?: string;
@@ -48,8 +49,12 @@ export default class Spaceship extends RenderableObject {
     this.flightSystem = new FlightSystem();
   }
 
+  override getController(): ShipController<this> {
+    return super.getController() as ShipController<this>;
+  }
+
   getLabel() {
-    return 'Spaceship'
+    return 'Spaceship';
   }
 
   async create(): Promise<string> {
@@ -66,7 +71,7 @@ export default class Spaceship extends RenderableObject {
     material.diffuseColor = this.color;
     material.specularColor = [0.2, 0.2, 0.2];
     for (const m of meshes) {
-      m.scaling.set(this.scale, this.scale, this.scale)
+      m.scaling.set(this.scale, this.scale, this.scale);
       m.material = material;
       m.receiveShadows = true;
       // light include/exclude filtering matches on mesh id
@@ -148,7 +153,12 @@ export default class Spaceship extends RenderableObject {
   }
 
   getOrientationAngles(): { pitch: number; roll: number; yaw: number } {
-    const [pitch, yaw, roll]  =  quatToEulerXYZTuple(this.orientation.x, this.orientation.y, this.orientation.z, this.orientation.w)
+    const [pitch, yaw, roll] = quatToEulerXYZTuple(
+      this.orientation.x,
+      this.orientation.y,
+      this.orientation.z,
+      this.orientation.w,
+    );
     return {
       pitch: toDegrees(pitch),
       yaw: toDegrees(yaw),

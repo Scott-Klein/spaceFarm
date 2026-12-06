@@ -24,4 +24,4 @@ const useContextMenus = () => {
 };
 
 
-export default useContextMenus;
+export default useContextMenus

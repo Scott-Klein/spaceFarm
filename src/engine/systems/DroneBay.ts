@@ -18,7 +18,6 @@ export default class DroneBay {
 
     for (let i = 0; i < capacity; i++) {
       const d = new Drone('mining', this.owner);
-      const dk = d.getObjectKey();
       this.parked.set(d.getObjectKey(), d);
     }
   }
@@ -51,25 +50,13 @@ export default class DroneBay {
 
   /** TODO: fly back and dock. Needs a GameEngine.removeGameObject to despawn on arrival. */
   async recall(id: string): Promise<Drone | null> {
-    const d = this.parked.get(id);
+    const d = this.launched.get(id);
     if (d === undefined) return null;
 
-    const dc = d.getController();
-    if (dc instanceof ShipController) {
-      const sc = dc as ShipController<Drone>;
-      const align: ResolvedCommand = {
-        command: 'ALIGN',
-        targetObject: d.getMothership()
-      }
-      sc.pushCommands([align])
-      // push an align command and make sure thrust is positvie so we fly back to the ship.
-      // also i guess queue up a recover action so that the drone deletes/moves itself into the launch bay again when
-      // close enough
-      // im gonig to bed good luck future self.
-      //dc.pushCommands()
-    }
+    this.parked.set(id, d);
+    this.launched.delete(id);
 
-    // rest of it all, dont know what goes here yet
+    await $game.removeGameObject(id);
     return d;
   }
 

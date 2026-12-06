@@ -3,7 +3,7 @@ import type { ActionHandler, ManeuverHandler } from './types';
 import align from './align';
 import launch from './action/launch';
 import recover from './manuever/recover';
-
+import recoverAction from './action/recover';
 // Records over each union: adding a command is a type error until it has a handler here
 export const MANEUVER_HANDLERS: Record<ManeuverType, ManeuverHandler> = {
   ALIGN: align,
@@ -13,7 +13,7 @@ export const MANEUVER_HANDLERS: Record<ManeuverType, ManeuverHandler> = {
 
 export const ACTION_HANDLERS: Record<ActionType, ActionHandler> = {
   LAUNCH: launch,
-  RECOVER: async () => ({ ok: false, reason: 'not implemented' }), // TODO: needs DroneBay.recall
+  RECOVER: recoverAction,
 };
 
 export type { ActionHandler, ActionResult, ManeuverHandler, ManeuverResult } from './types';

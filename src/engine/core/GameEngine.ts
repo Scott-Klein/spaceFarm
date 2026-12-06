@@ -8,6 +8,8 @@ import { distance } from '@/utils/extensions';
 import Spaceship from '@/engine/objects/ships/Spaceship';
 import ShipController from '@/engine/controllers/ShipController';
 import { setGameEngine } from '@/utils/globals';
+import type { ManeuverType } from '@/types/game';
+import Drone from '../objects/ships/Drone';
 type GameStore = ReturnType<typeof useGameStore>;
 
 // Type for the store update callback
@@ -94,13 +96,17 @@ export default class GameEngine {
       // actions find their own target (a docked drone isn't in gameObjects yet)
       for (const a of actions) playerController.runAction(a);
 
-      // maneuvers whose target is gone are dropped. Copy into plain objects: the store's are
-      // reactive proxies, and a GameObject assigned onto one comes back out proxied.
-      const resolved = maneuvers.flatMap((m) => {
+      maneuvers.flatMap((m) => {
         const targetObject = m.target ? this.gameObjects.get(m.target) : undefined;
-        return targetObject ? [{ ...m, targetObject }] : [];
+        if (!targetObject) {
+          throw new Error('Fuck this bullshit');
+        }
+
+        const whoFor = this.executeFor(m.command, targetObject, playerController);
+        if (whoFor) {
+          whoFor.pushCommands([{ ...m, targetObject }]);
+        }
       });
-      playerController.pushCommands(resolved);
     }
 
     this.frameTimeAccumulator += deltaTime;
@@ -125,7 +131,7 @@ export default class GameEngine {
     }
 
     if (this.player?.droneBay?.getDrones()) {
-      this.gameUi.updateDockedDrones(this.player.droneBay.getParkedDrones())
+      this.gameUi.updateDockedDrones(this.player.droneBay.getParkedDrones());
       this.gameUi.updateLaunchedDrones(this.player.droneBay.getLaunchedDrones());
     }
 
@@ -213,5 +219,14 @@ export default class GameEngine {
    */
   setStateUpdateCallback(callback: StateUpdateCallback): void {
     this.stateUpdateCallback = callback;
+  }
+
+  private executeFor(
+    command: ManeuverType,
+    target: GameObject,
+    player: ShipController,
+  ): ShipController | undefined {
+    if (command !== 'RECOVER') return player;
+    return target instanceof Drone ? target.getController() : undefined;
   }
 }

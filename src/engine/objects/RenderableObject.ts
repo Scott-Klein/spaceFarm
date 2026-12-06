@@ -69,6 +69,14 @@ export default class RenderableObject extends GameObject {
     return key;
   }
 
+  dispose(): void {
+    super.dispose();
+    //
+    console.log('guess i dispose of the fuggen meshes');
+    for (const m of this.mesh) {
+      removeFromScene($scene, m);
+    }
+  }
   // hook for subclasses; runs before the meshes are added to the scene.
   // Default: only give a material to meshes that have none, so loaded models keep their own.
   protected prepareMeshes(meshes: Mesh[]): void {
