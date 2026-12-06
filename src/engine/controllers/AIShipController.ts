@@ -23,7 +23,7 @@ export default class AIShipController<T extends Spaceship = Spaceship> extends S
       if (d instanceof Drone) {
         const recover: ActionCommand = {
           command: 'RECOVER',
-          target: d.id,
+          target: d.getObjectKey(),
         };
         this.runAction(recover);
       }

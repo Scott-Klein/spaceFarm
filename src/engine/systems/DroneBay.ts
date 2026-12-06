@@ -17,10 +17,9 @@ export default class DroneBay {
     this.capacity = capacity;
 
     for (let i = 0; i < capacity; i++) {
-      // lets make a drone
-      const id = crypto.randomUUID();
-      const d = new Drone('mining', this.owner, id);
-      this.parked.set(id, d);
+      const d = new Drone('mining', this.owner);
+      const dk = d.getObjectKey();
+      this.parked.set(d.getObjectKey(), d);
     }
   }
 
@@ -40,7 +39,7 @@ export default class DroneBay {
     d.possess(new AIShipController());
 
     try {
-      await $game.addGameObject(d, id);
+      await $game.addGameObject(d);
     } catch (e) {
       // spawn failed: put it back so it can be launched again
       this.launched.delete(id);

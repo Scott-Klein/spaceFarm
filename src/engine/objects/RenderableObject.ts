@@ -28,8 +28,8 @@ export default class RenderableObject extends GameObject {
     this.logger = useLogStore();
   }
 
-  async create(overrideKey? :string): Promise<string> {
-    const key = `${this.getLabel()}:${overrideKey|| crypto.randomUUID()}`
+  async create(): Promise<string> {
+    const key = this.getObjectKey();
     let container: AssetContainer | null = null;
     let meshes: Mesh[];
     if (this.modelPath) {

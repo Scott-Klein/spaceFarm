@@ -8,11 +8,6 @@ class Asteroid extends RenderableObject {
 
   }
 
-  async create(overrideKey?: string): Promise<string> {
-    await super.create();
-    return `${this.getLabel()}:${overrideKey ||crypto.randomUUID()}`
-  }
-
   protected createMeshes(): Mesh[] {
     return [createSphere($engine, { diameter: 1 })];
   }

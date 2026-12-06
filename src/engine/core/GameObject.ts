@@ -6,23 +6,29 @@ import { multiplyQuat, normalizeQuat, quatFromEuler } from '@/utils/extensions';
 export default abstract class GameObject {
   public position: Vec3;
   public orientation: Quat;   // was rotation: Vector3
+  private readonly id: string; // this will form portion of the objectKey, so like Drone:3124ab- etc yadda yadda
   protected disposed = false;
   public isPlayer = false;
   private controller: Controller<this> | null = null;
   private lastInput: ControlInput | null = null;
-  protected label = 'ERROR_EMPTY_DISPLAY_LABEL';
   public hideFromInterface = false;
   
   constructor() {
     this.position = { x: 0, y: 0, z: 0};
     this.orientation = { x: 0, y: 0, z: 0, w: 1 }; // identity quaternion, no transforms yet
+    this.id = crypto.randomUUID();
   }
 
-  abstract create(override?: string): Promise<string>;
+  abstract create(): Promise<string>;
 
   getLabel(): string {
-    return this.label;
+    return 'GameObject';
   }
+
+  getObjectKey(): string {
+    return `${this.getLabel()}:${this.id}`
+  }
+
   updateRender(deltaTime: number): void {
     if (this.controller) {
       this.lastInput = this.controller.update(deltaTime);

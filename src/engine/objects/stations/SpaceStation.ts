@@ -11,10 +11,4 @@ export default class SpaceStation extends RenderableObject {
     getLabel() {
     return 'SpaceStation'
   }
-
-  async create(overrideKey?: string): Promise<string> {
-    await super.create();
-
-    return `${this.getLabel()}:${overrideKey || crypto.randomUUID()}`
-  }
 }

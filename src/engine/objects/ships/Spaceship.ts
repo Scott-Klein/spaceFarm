@@ -52,11 +52,11 @@ export default class Spaceship extends RenderableObject {
     return 'Spaceship'
   }
 
-  async create(overrideKey?: string): Promise<string> {
-    await super.create();
+  async create(): Promise<string> {
+    const key = await super.create();
     this.createDefaultEngineNodes();
     $game.lightSystem.RegisterGroup(this, this.lightGroupId);
-    return `${this.getLabel()}:${overrideKey || crypto.randomUUID()}`
+    return key;
   }
 
   // runs inside create() before the meshes are added to the scene

@@ -164,8 +164,8 @@ export default class GameEngine {
     this.lightSystem.update();
   }
 
-  async addGameObject(gameObject: GameObject, overrideKey?: string): Promise<string> {
-    const k = await gameObject.create(overrideKey);
+  async addGameObject(gameObject: GameObject): Promise<string> {
+    const k = await gameObject.create();
     this.gameObjects.set(k, gameObject);
 
     return k;
