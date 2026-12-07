@@ -1,8 +1,10 @@
 import { defineStore } from 'pinia';
-import { markRaw, ref, type Component } from 'vue';
+import { computed, markRaw, ref, type Component } from 'vue';
 import WindowDrones from '@/components/ui/windows/WindowDrones.vue';
 export interface Window {
+  id: string;
   title: string;
+  type: windowTypes,
   component: Component;
   props: Record<string, unknown>;
   x: number;
@@ -11,13 +13,11 @@ export interface Window {
   height: number;
   open: boolean;
 }
-
-type windowTypes = 'DRONE';
-
-const useWindowStore = defineStore('windowStore', () => {
-  const windows = ref<Record<windowTypes, Window>>({
-    DRONE: {
+const defaultWindows: Record<windowTypes, Window> = {
+  DRONE: {
+      id: 'changeme',
       title: 'Drones',
+      type: 'DRONE',
       component: markRaw(WindowDrones),
       props: {},
       x: 50,
@@ -25,10 +25,33 @@ const useWindowStore = defineStore('windowStore', () => {
       width: 500,
       height: 500,
       open: true,
-    },
-  });
+    }
+}
+
+export const WINDOW_TYPES = ['DRONE'] as const
+export type windowTypes = typeof WINDOW_TYPES[number];
+
+const useWindowStore = defineStore('windowStore', () => {
+  const windows = ref<Record<string, Window>>({});
+
+  const openWindows = computed((): Window[] => {
+    return Object.values(windows.value).filter(t => t.open);
+  })
+
+  const close = (win: string) => {
+    windows.value[win].open = false;
+  };
+
+const createWindow = (win: windowTypes) => {
+  const newWindow = defaultWindows[win];
+  newWindow.id = crypto.randomUUID();
+  windows.value[newWindow.id] = newWindow;
+  }
 
   return {
+    close,
+    createWindow,
+    openWindows,
     windows,
   };
 });

@@ -1,7 +1,7 @@
 <template>
   <Teleport to="body">
     <div class="fixed inset-0 z-[1000]">
-      <WindowFrame v-for="win in windows" :key="win.title"  :title="win.title" @close="loggg">
+      <WindowFrame v-for="win in openWindows" :key="win.title"  :title="win.title" @close="windowStore.close(win.id)">
         <component :is="win.component" v-bind="win.props" />
       </WindowFrame>
     </div>
@@ -12,11 +12,13 @@
 import WindowFrame from './WindowFrame.vue';
 import useWindowStore from '@/stores/window.ts';
 import { storeToRefs } from 'pinia';
+import { onMounted } from 'vue';
 
 const windowStore = useWindowStore();
 
-const { windows } = storeToRefs(windowStore);
-const loggg = () => {
-  console.log('we closed');
-}
+const { openWindows } = storeToRefs(windowStore);
+
+onMounted(()=> {
+  windowStore.createWindow('DRONE');
+})
 </script>
