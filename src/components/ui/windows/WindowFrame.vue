@@ -1,13 +1,13 @@
 <template>
   <div
     ref="frame"
-    class="bg-gray-900 text-white outline outline-yellow-500 inline-block"
+    class="bg-face shadow-raised text-white inline-block"
     :style="{ transform: `translate(${mouseX}px,${mouseY}px)` }"
   >
-    <div class="flex justify-between bg-gray-800 p-1" @pointerdown="startDrag">
+    <div class="flex justify-between bg-green-800 p-1" @pointerdown="startDrag">
       <div>I</div>
-      <div>{{ mouseX }}</div>
-      <div>controlls</div>
+      <div class="select-none">{{ title }}</div>
+      <div><PhX /></div>
     </div>
     <div class="p-4">
       <slot></slot>
@@ -16,7 +16,9 @@
 </template>
 
 <script setup lang="ts">
-import { ref, onMounted, onUnmounted } from 'vue';
+import { ref, onUnmounted } from 'vue';
+import { PhX } from '@phosphor-icons/vue';
+defineProps<{title: string}>();
 const mouseX = ref<number>(0);
 const mouseY = ref<number>(0);
 const frame = ref<HTMLElement>();
@@ -43,8 +45,6 @@ const startDrag = (ev:PointerEvent) => {
   document.addEventListener('pointerup', endDrag)
 }
 
-onMounted(() => {
-});
 
 onUnmounted(() => {
   document.removeEventListener('pointermove',pointerMove);

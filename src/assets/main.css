@@ -1,1 +1,9 @@
 @import 'tailwindcss';
+
+@theme {
+  --color-face: #c6c7c1;
+  --shadow-raised: inset -1px -1px #1b1d1a, inset 1px 1px #f6f6f0,
+                   inset -2px -2px #84867f, inset 2px 2px #dcddd6;
+  --shadow-sunken: inset 1px 1px #84867f, inset -1px -1px #f6f6f0,
+                   inset 2px 2px #1b1d1a, inset -2px -2px #dcddd6;
+}
