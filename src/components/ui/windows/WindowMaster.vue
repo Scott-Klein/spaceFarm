@@ -1,6 +1,6 @@
 <template>
   <Teleport to="body">
-    <div class="fixed inset-0 pointer-events-none z-[1000]">
+    <div class="fixed inset-0 z-[1000]">
       <WindowFrame v-for="win in windows" :key="win.title">
         <component :is="win.component" v-bind="win.props" />
       </WindowFrame>
@@ -11,7 +11,7 @@
 <script setup lang="ts">
 import WindowFrame from './WindowFrame.vue';
 import WindowDrones from './WindowDrones.vue';
-import { ref, type Component } from 'vue';
+import { markRaw, ref, type Component } from 'vue';
 export interface Window {
   title: string;
   component: Component;
@@ -20,7 +20,7 @@ export interface Window {
 
 const windows = ref<Window[]>([
   { title: 'FUck whatever',
-    component: WindowDrones,
+    component: markRaw(WindowDrones),
     props: { key: 'test'}
   }
 ]);
