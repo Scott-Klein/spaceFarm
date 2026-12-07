@@ -12,9 +12,11 @@ export interface Window {
   open: boolean;
 }
 
+type windowTypes = 'DRONE';
+
 const useWindowStore = defineStore('windowStore', () => {
-  const windows = ref<Window[]>([
-    {
+  const windows = ref<Record<windowTypes, Window>>({
+    DRONE: {
       title: 'Drones',
       component: markRaw(WindowDrones),
       props: {},
@@ -24,7 +26,7 @@ const useWindowStore = defineStore('windowStore', () => {
       height: 500,
       open: true,
     },
-  ]);
+  });
 
   return {
     windows,

@@ -7,7 +7,7 @@
     <div class="flex justify-between bg-green-800 p-1" @pointerdown="startDrag">
       <div>I</div>
       <div class="select-none">{{ title }}</div>
-      <div><PhX /></div>
+      <div><PhX @click="close"/></div>
     </div>
     <div class="p-4">
       <slot></slot>
@@ -23,7 +23,11 @@ const mouseX = ref<number>(0);
 const mouseY = ref<number>(0);
 const frame = ref<HTMLElement>();
 const grabOffset = ref<[number, number]>([0, 0]);
+const emit = defineEmits(['close'])
 
+const close = () => {
+  emit('close')
+}
 
 const pointerMove = (ev: PointerEvent) => {
   const offSet = [ev.clientX, ev.clientY];
