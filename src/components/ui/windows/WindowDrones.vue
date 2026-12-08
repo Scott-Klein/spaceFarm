@@ -10,12 +10,14 @@
     </div>
     <HorizontalSeparator />
     <div class="flex gap-0.5">
-      <button class="btn-lg">Deploy</button>
-      <button class="btn-lg">Recall</button>
+      <button class="btn-lg"><IconDeploy :size="6" /> Deploy</button>
+      <button class="btn-lg"><IconRecall :size="6" />Recall</button>
       <button class="btn-lg">Hold</button>
     </div>
   </div>
 </template>
 <script setup lang="ts">
+import IconDeploy from '@/components/icons/IconDeploy.vue';
 import HorizontalSeparator from '../form/HorizontalSeparator.vue';
+import IconRecall from '@/components/icons/IconRecall.vue';
 </script>
