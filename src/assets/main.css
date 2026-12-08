@@ -13,7 +13,8 @@
   --color-ink-dim: #979c92;
   --color-band-aux: #2f4a37;
   --color-select-ink: #eef0e8;
-
+  --color-shadow: #171a18;
+  --color-highlight: #535953;
   --shadow-raised:
     inset -1px -1px #050605, inset 1px 1px #535953, inset -2px -2px #171a18, inset 2px 2px #3a3f3b;
   --shadow-sunken:
@@ -23,13 +24,13 @@
 }
 
 @utility btn-lg {
-  @apply bg-face text-ink font-ui text-xs shadow-raised rounded-none
-         min-h-[23px] inline-flex items-center gap-[5px];
-  padding: 3px 9px 4px 9px;
+  @apply bg-face text-ink font-ui font-light text-[9px] shadow-raised rounded-none
+         inline-flex items-center gap-[5px];
+  padding: 2px 8px 2px 8px;
 
   &:active:not(:disabled) {
     @apply shadow-pressed;
-    padding: 4px 8px 3px 10px;
+    padding: 3px 7px 1px 9px;
   }
   &:focus-visible {
     @apply outline outline-1 outline-dotted outline-ink -outline-offset-4;

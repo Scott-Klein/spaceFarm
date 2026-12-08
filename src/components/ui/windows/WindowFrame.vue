@@ -15,7 +15,7 @@
         <button class="btn-sm" @click="close"><IconClose :size="8" /></button>
       </div>
     </div>
-    <div class="p-4">
+    <div>
       <slot></slot>
     </div>
   </div>
