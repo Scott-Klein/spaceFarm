@@ -1,7 +1,7 @@
 <template>
   <div
     ref="frame"
-    class="bg-face shadow-raised text-white inline-block"
+    class="bg-face shadow-raised text-white inline-block pointer-events-auto"
     :style="{ transform: `translate(${mouseX}px,${mouseY}px)` }"
   >
     <div class="flex justify-between bg-green-800 p-1" @pointerdown="startDrag">
