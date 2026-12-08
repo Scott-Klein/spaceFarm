@@ -1,9 +1,13 @@
+@import url('https://fonts.googleapis.com/css2?family=Archivo+Narrow:ital,wght@0,400..700;1,400..700&family=Archivo:ital,wght@0,100..900;1,100..900&family=Fragment+Mono:ital@0;1&display=swap');
 @import 'tailwindcss';
 
 @theme {
+  --font-ui: 'Archivo', Tahoma, 'Segoe UI', sans-serif;
+  --font-narrow: 'Archivo Narrow', 'Arial Narrow', sans-serif;
+  --font-mono: 'Fragment Mono', 'Lucida Console', monospace;
   --color-face: #c6c7c1;
-  --shadow-raised: inset -1px -1px #1b1d1a, inset 1px 1px #f6f6f0,
-                   inset -2px -2px #84867f, inset 2px 2px #dcddd6;
-  --shadow-sunken: inset 1px 1px #84867f, inset -1px -1px #f6f6f0,
-                   inset 2px 2px #1b1d1a, inset -2px -2px #dcddd6;
+  --shadow-raised:
+    inset -1px -1px #1b1d1a, inset 1px 1px #f6f6f0, inset -2px -2px #84867f, inset 2px 2px #dcddd6;
+  --shadow-sunken:
+    inset 1px 1px #84867f, inset -1px -1px #f6f6f0, inset 2px 2px #1b1d1a, inset -2px -2px #dcddd6;
 }
