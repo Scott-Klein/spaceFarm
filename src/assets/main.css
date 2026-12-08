@@ -5,9 +5,48 @@
   --font-ui: 'Archivo', Tahoma, 'Segoe UI', sans-serif;
   --font-narrow: 'Archivo Narrow', 'Arial Narrow', sans-serif;
   --font-mono: 'Fragment Mono', 'Lucida Console', monospace;
-  --color-face: #c6c7c1;
+  --color-face: #2c302d;
+  --color-aux: #2f4a37;
+  --color-desktop: #0d1110;
+  --color-well: #1a1d1b;
+  --color-ink: #d4d8cf;
+  --color-ink-dim: #979c92;
+  --color-band-aux: #2f4a37;
+  --color-select-ink: #eef0e8;
+
   --shadow-raised:
-    inset -1px -1px #1b1d1a, inset 1px 1px #f6f6f0, inset -2px -2px #84867f, inset 2px 2px #dcddd6;
+    inset -1px -1px #050605, inset 1px 1px #535953, inset -2px -2px #171a18, inset 2px 2px #3a3f3b;
   --shadow-sunken:
-    inset 1px 1px #84867f, inset -1px -1px #f6f6f0, inset 2px 2px #1b1d1a, inset -2px -2px #dcddd6;
+    inset 1px 1px #171a18, inset -1px -1px #535953, inset 2px 2px #050605, inset -2px -2px #3a3f3b;
+  --shadow-pressed: inset 1px 1px #050605, inset -1px -1px #535953, inset 2px 2px #171a18;
+  --shadow-shallow: inset 1px 1px #171a18, inset -1px -1px #535953;
+}
+
+@utility btn-lg {
+  @apply bg-face text-ink font-ui text-xs shadow-raised rounded-none
+         min-h-[23px] inline-flex items-center gap-[5px];
+  padding: 3px 9px 4px 9px;
+
+  &:active:not(:disabled) {
+    @apply shadow-pressed;
+    padding: 4px 8px 3px 10px;
+  }
+  &:focus-visible {
+    @apply outline outline-1 outline-dotted outline-ink -outline-offset-4;
+  }
+  &:disabled {
+    @apply text-ink-dim opacity-55;
+  }
+}
+
+@utility btn-sm {
+  @apply bg-face font-ui text-xs shadow-raised rounded-none
+         inline-flex items-center p-[2px];
+
+  &:active:not(:disabled) {
+    @apply shadow-pressed;
+  }
+  &:active:not(:disabled) > svg {
+    translate: 0.5px 0.5px;
+  }
 }
