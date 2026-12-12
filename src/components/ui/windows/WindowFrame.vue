@@ -1,23 +1,19 @@
 <template>
   <div
     ref="frame"
-    class="bg-face shadow-raised p-[3px] text-ink inline-block pointer-events-auto"
+    class="bg-face shadow-raised p-0.75 text-ink inline-block pointer-events-auto"
     :style="{ transform: `translate(${mouseX}px,${mouseY}px)` }"
   >
     <div
-      class="flex justify-between bg-aux p-0.5 leading-2 text-xs items-start"
+      class="flex items-center gap-1 h-5 pl-0.75 pr-0.5 bg-aux text-select-ink select-none"
       @pointerdown="startDrag"
     >
-      <div class="select-none font-narrow text-[10px] translate translate-y-[1px]">{{ title }}</div>
-      <div class="flex gap-[2px]">
-        <button class="btn-sm" @click="close"><IconMinimise :size="8" /></button>
-        <button class="btn-sm" @click="close"><IconMaximise :size="8" /></button>
-        <button class="btn-sm" @click="close"><IconClose :size="8" /></button>
-      </div>
+      <div class="flex-1 font-narrow font-bold text-xs tracking-[.02em] whitespace-nowrap">{{ title }}</div>
+      <button class="btn-sm" @pointerdown.stop @click="close"><IconMinimise :size="8" /></button>
+      <button class="btn-sm" @pointerdown.stop @click="close"><IconMaximise :size="9" /></button>
+      <button class="btn-sm ml-0.5" @pointerdown.stop @click="close"><IconClose :size="8" /></button>
     </div>
-    <div>
-      <slot></slot>
-    </div>
+    <slot />
   </div>
 </template>
 

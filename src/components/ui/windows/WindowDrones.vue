@@ -1,6 +1,6 @@
 <template>
   <div class="text-xs">
-    <div class="font-ui font-light text-ink text-[9px] flex gap-2.5 px-1 py-0.5">
+    <div class="font-ui font-light text-ink flex gap-2.5 px-1 py-0.5">
       <button class="underline-offset-2"><u class="underline-offset-2">F</u>ile</button>
       <button><u class="underline-offset-2">E</u>dit</button>
       <button><u class="underline-offset-2">V</u>iew</button>
@@ -10,14 +10,16 @@
     </div>
     <HorizontalSeparator />
     <div class="flex gap-0.5">
-      <button class="btn-lg"><IconDeploy :size="6" /> Deploy</button>
-      <button class="btn-lg"><IconRecall :size="6" />Recall</button>
+      <button class="btn-lg"><IconDeploy :size="8" /> Deploy</button>
+      <button class="btn-lg"><IconRecall :size="8" />Recall</button>
       <button class="btn-lg">Hold</button>
     </div>
+    <DataTable />
   </div>
 </template>
 <script setup lang="ts">
 import IconDeploy from '@/components/icons/IconDeploy.vue';
 import HorizontalSeparator from '../form/HorizontalSeparator.vue';
 import IconRecall from '@/components/icons/IconRecall.vue';
+import DataTable from '../form/DataTable.vue';
 </script>
