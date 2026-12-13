@@ -5,6 +5,8 @@
         <tr>
           <th
             class="bg-face select-none shadow-raised h-4.75 px-1.25 font-narrow font-semibold text-[10px] leading-3 tracking-[.06em] uppercase"
+            :class="{ 'cursor-pointer': c.sort }"
+            @click="c.sort?.sortable && triggerSort(c)"
             v-for="c in columns"
             :key="c.header"
             :style="{ width: `${c.width}px` }"
@@ -27,10 +29,15 @@
 
 <script setup lang="ts">
 import { onMounted, ref } from 'vue';
-
-export interface TableColumn {
+export interface SortableConfig<T> {
+  sortable: boolean;
+  sortFunc: (a: T, b: T) => number;
+  direction?: 'ASC' | 'DESC';
+}
+export interface TableColumn<T> {
   header: string;
   width: number;
+  sort?: SortableConfig<T>;
 }
 
 export interface DroneData {
@@ -41,23 +48,44 @@ export interface DroneData {
 }
 
 const table = ref<HTMLElement | null>(null);
-const columns = ref<TableColumn[]>([
+const columns = ref<TableColumn<DroneData>[]>([
   { header: 'unit', width: 50 },
-  { header: 'distance', width: 150 },
+  {
+    header: 'distance',
+    width: 150,
+    sort: {
+      sortable: true,
+      sortFunc: (a, b) => parseFloat(a.distance) - parseFloat(b.distance),
+    },
+  },
   { header: 'state', width: 50 },
   { header: 'class', width: 50 },
 ]);
 
 const rows = ref<DroneData[]>([
   { unit: 'Test', distance: '13.1 KM', state: 'Mining', class: 'hx-01' },
+  { unit: 'Test-1', distance: '43.1 KM', state: 'Mining', class: 'hx-02' },
 ]);
 
-const debugWidth = ref<number>(150);
+const triggerSort = (column: TableColumn<DroneData>) => {
+  if (!column.sort) return;
+  const fn = column.sort.sortFunc;
+
+  column.sort.direction = column.sort.direction === 'ASC' ? 'DESC' : 'ASC';
+
+  if (column.sort.direction === 'ASC') {
+    rows.value.sort(fn);
+  } else {
+    rows.value.sort((a, b) => -fn(a, b));
+  }
+};
+
+const tableUsableWidth = ref<number>(150);
 onMounted(() => {
   if (table.value instanceof HTMLElement) {
-    debugWidth.value = table.value.clientWidth;
-    const base = Math.floor(debugWidth.value / columns.value.length);
-    const rem = debugWidth.value % columns.value.length;
+    tableUsableWidth.value = table.value.clientWidth;
+    const base = Math.floor(tableUsableWidth.value / columns.value.length);
+    const rem = tableUsableWidth.value % columns.value.length;
 
     columns.value.forEach((col, i) => {
       col.width = base + (i < rem ? 1 : 0);
