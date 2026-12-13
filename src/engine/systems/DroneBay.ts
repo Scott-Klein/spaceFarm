@@ -1,5 +1,6 @@
 import Drone from '@/engine/objects/ships/Drone';
 import type Spaceship from '@/engine/objects/ships/Spaceship';
+import { DRONE_SPECS } from '@/engine/objects/ships/registry';
 import AIShipController from '../controllers/AIShipController';
 
 /** Hangar for a ship's drones: owns the list, launches and recalls them. */
@@ -16,7 +17,7 @@ export default class DroneBay {
     this.capacity = capacity;
 
     for (let i = 0; i < capacity; i++) {
-      const d = new Drone('mining', this.owner);
+      const d = new Drone(DRONE_SPECS.mining, this.owner);
       this.parked.set(d.getObjectKey(), d);
     }
   }
