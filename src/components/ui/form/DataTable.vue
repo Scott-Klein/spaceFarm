@@ -1,6 +1,6 @@
 <template>
   <div class="bg-well shadow-sunken p-0.5 mt-px">
-    <table class="w-full table-fixed border-separate border-spacing-0">
+    <table class="w-full border-separate border-spacing-0">
       <thead class="uppercase font-semibold font-narrow">
         <tr>
           <th
@@ -24,7 +24,7 @@
           @click="selected = row.key"
           @contextmenu.prevent.stop="onContextMenu($event, row)"
         >
-          <td v-for="col in columns" :key="col.header" class="px-1.25 py-px truncate">
+          <td v-for="col in columns" :key="col.header" class="px-1.25 py-px">
             {{ col.cell(row) }}
           </td>
         </tr>
