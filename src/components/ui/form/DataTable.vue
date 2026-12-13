@@ -20,12 +20,10 @@
         <tr
           v-for="row in sortedRows"
           :key="row.key"
-          :class="{ 'bg-aux text-select-ink': row.key === selected }"
-          @click="selected = row.key"
           @contextmenu.prevent.stop="onContextMenu($event, row)"
         >
-          <td v-for="col in columns" :key="col.header" class="px-1.25 py-px">
-            {{ col.cell(row) }}
+          <td v-for="col in columns" :key="col.header" class="selected-none cursor-pointer px-1.25 py-px" @click="selectCell(row.key, col.header)">
+            <span :class="{'bg-select outline outline-select-ink outline-dotted': row.key === selectedCell.row && selectedCell.column === col.header}">{{ col.cell(row) }}</span>
           </td>
         </tr>
       </tbody>
@@ -44,10 +42,19 @@ const props = defineProps<{
 
 const emit = defineEmits<{
   rowContextmenu: [event: MouseEvent, row: T];
+  selectedRow: [key: string]
 }>();
 
 /** Key of the selected row, or null. */
 const selected = defineModel<string | null>('selected', { default: null });
+
+const selectedCell = ref<{ row: string; column: string}>({row: 'selected', column: 'selected'})
+
+const selectCell = (rowKey: string, columnHeader: string) => {
+  emit('selectedRow', rowKey);
+  selectedCell.value.column = columnHeader;
+  selectedCell.value.row = rowKey;
+}
 
 // Sort state lives here rather than on the column config, and rows are never
 // sorted in place: the engine replaces the row array every frame.
