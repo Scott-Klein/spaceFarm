@@ -4,7 +4,7 @@
       <thead ref="table" class="uppercase font-semibold font-narrow">
         <tr>
           <th
-            class="bg-face select-none shadow-raised h-4.75 px-1.25 font-narrow font-semibold text-[10px] leading-3 tracking-[.06em] uppercase"
+            class="bg-face relative select-none shadow-raised h-4.75 px-1.25 font-narrow font-semibold text-[10px] leading-3 tracking-[.06em] uppercase"
             :class="{ 'cursor-pointer': c.sort }"
             @click="c.sort?.sortable && triggerSort(c)"
             v-for="c in columns"
@@ -12,11 +12,13 @@
             :style="{ width: `${c.width}px` }"
           >
             {{ c.header }}
+            <span class="absolute top-0 -right-1 cursor-col-resize opacity-0">||</span>
           </th>
         </tr>
       </thead>
       <tbody class="font-ui text-xs">
-        <tr v-for="row in rows" :key="row.unit">
+        <tr v-for="row in rows" :key="row.key">
+          <td v-for="col in columns" :key="col.header">{{  row.display }}</td>
           <td class="px-1.25 py-px">{{ row.unit }}</td>
           <td class="px-1.25 py-px">{{ row.distance }}</td>
           <td class="px-1.25 py-px">{{ row.state }}</td>
