@@ -1,7 +1,7 @@
 <template>
   <Teleport to="body">
     <div class="fixed inset-0 pointer-events-none z-1000">
-      <WindowFrame v-for="win in openWindows" :key="win.title"  :title="win.title" @close="windowStore.close(win.id)">
+      <WindowFrame v-for="win in openWindows" :key="win.id" :title="win.title" @close="windowStore.close(win.id)">
         <component :is="win.component" v-bind="win.props" />
       </WindowFrame>
     </div>

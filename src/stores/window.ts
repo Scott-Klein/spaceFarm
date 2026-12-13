@@ -42,11 +42,11 @@ const useWindowStore = defineStore('windowStore', () => {
     windows.value[win].open = false;
   };
 
-const createWindow = (win: windowTypes) => {
-  const newWindow = defaultWindows[win];
-  newWindow.id = crypto.randomUUID();
-  windows.value[newWindow.id] = newWindow;
-  }
+  const createWindow = (win: windowTypes) => {
+    // copy the template so each window is its own object
+    const newWindow: Window = { ...defaultWindows[win], id: crypto.randomUUID() };
+    windows.value[newWindow.id] = newWindow;
+  };
 
   return {
     close,

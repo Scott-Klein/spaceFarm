@@ -1,10 +1,11 @@
 import { defineStore } from 'pinia';
-import { ref } from 'vue';
+import { computed, ref } from 'vue';
 import type {
   ActionCommand,
   ActionType,
   CameraMode,
   DroneState,
+  DroneStatus,
   ManeuverCommand,
   ManeuverType,
   Marker,
@@ -53,27 +54,32 @@ const useGameStore = defineStore('game', () => {
     player.value.throttle = throttle;
   }
 
-  const droneMapToDroneState = (whateverMap: ReadonlyMap<string, Drone>): DroneState[] => {
-        const v: DroneState[] = [];
+  const droneMapToDroneState = (
+    whateverMap: ReadonlyMap<string, Drone>,
+    status: DroneStatus,
+  ): DroneState[] => {
+    const v: DroneState[] = [];
 
     for (const [key, drone] of whateverMap) {
       v.push({
         key: key,
-        type: drone.droneType,
-        health: drone.health,
-        cargo: drone.cargo
+        cargo: drone.cargo,
+        status,
       })
     }
     return v;
   }
 
   const updateDockedDrones = (d: ReadonlyMap<string, Drone>) => {
-    dockedDrones.value = droneMapToDroneState(d);
+    dockedDrones.value = droneMapToDroneState(d, 'DOCKED');
   }
 
   const updateLaunchedDrones = (d: ReadonlyMap<string, Drone>) => {
-    launchedDrones.value = droneMapToDroneState(d);
+    launchedDrones.value = droneMapToDroneState(d, 'LAUNCHED');
   }
+
+  /** Every drone, launched first, each tagged with its status. */
+  const drones = computed((): DroneState[] => [...launchedDrones.value, ...dockedDrones.value]);
 
   const pushManeuver = (key: string, command: ManeuverType) => {
     maneuverQueue.value.push({ target: key, command });
@@ -127,6 +133,7 @@ const useGameStore = defineStore('game', () => {
     markers,
     launchedDrones,
     dockedDrones,
+    drones,
     updateDockedDrones,
     updateLaunchedDrones,
     updatePlayerSpeed,

@@ -1,15 +1,15 @@
 <template>
   <div class="bg-well shadow-sunken p-0.5 mt-px">
-    <table class="w-full border-separate border-spacing-0">
-      <thead ref="table" class="uppercase font-semibold font-narrow">
+    <table class="w-full table-fixed border-separate border-spacing-0">
+      <thead class="uppercase font-semibold font-narrow">
         <tr>
           <th
             class="bg-face relative select-none shadow-raised h-4.75 px-1.25 font-narrow font-semibold text-[10px] leading-3 tracking-[.06em] uppercase"
             :class="{ 'cursor-pointer': c.sort }"
-            @click="c.sort?.sortable && triggerSort(c)"
+            @click="toggleSort(c)"
             v-for="c in columns"
             :key="c.header"
-            :style="{ width: `${c.width}px` }"
+            :style="c.width ? { width: `${c.width}px` } : undefined"
           >
             {{ c.header }}
             <span class="absolute top-0 -right-1 cursor-col-resize opacity-0">||</span>
@@ -17,81 +17,62 @@
         </tr>
       </thead>
       <tbody class="font-ui text-xs">
-        <tr v-for="row in rows" :key="row.key">
-          <td v-for="col in columns" :key="col.header">{{  row.display }}</td>
-          <td class="px-1.25 py-px">{{ row.unit }}</td>
-          <td class="px-1.25 py-px">{{ row.distance }}</td>
-          <td class="px-1.25 py-px">{{ row.state }}</td>
-          <td class="px-1.25 py-px">{{ row.class }}</td>
+        <tr
+          v-for="row in sortedRows"
+          :key="row.key"
+          :class="{ 'bg-aux text-select-ink': row.key === selected }"
+          @click="selected = row.key"
+          @contextmenu.prevent.stop="onContextMenu($event, row)"
+        >
+          <td v-for="col in columns" :key="col.header" class="px-1.25 py-px truncate">
+            {{ col.cell(row) }}
+          </td>
         </tr>
       </tbody>
     </table>
   </div>
 </template>
 
-<script setup lang="ts">
-import { onMounted, ref } from 'vue';
-export interface SortableConfig<T> {
-  sortable: boolean;
-  sortFunc: (a: T, b: T) => number;
-  direction?: 'ASC' | 'DESC';
-}
-export interface TableColumn<T> {
-  header: string;
-  width: number;
-  sort?: SortableConfig<T>;
-}
+<script setup lang="ts" generic="T extends { key: string }">
+import { computed, ref } from 'vue';
+import type { TableColumn } from './TableSetup';
 
-export interface DroneData {
-  unit: string;
-  distance: string;
-  state: string;
-  class: string;
-}
+const props = defineProps<{
+  columns: TableColumn<T>[];
+  rows: T[];
+}>();
 
-const table = ref<HTMLElement | null>(null);
-const columns = ref<TableColumn<DroneData>[]>([
-  { header: 'unit', width: 50 },
-  {
-    header: 'distance',
-    width: 150,
-    sort: {
-      sortable: true,
-      sortFunc: (a, b) => parseFloat(a.distance) - parseFloat(b.distance),
-    },
-  },
-  { header: 'state', width: 50 },
-  { header: 'class', width: 50 },
-]);
+const emit = defineEmits<{
+  rowContextmenu: [event: MouseEvent, row: T];
+}>();
 
-const rows = ref<DroneData[]>([
-  { unit: 'Test', distance: '13.1 KM', state: 'Mining', class: 'hx-01' },
-  { unit: 'Test-1', distance: '43.1 KM', state: 'Mining', class: 'hx-02' },
-]);
+/** Key of the selected row, or null. */
+const selected = defineModel<string | null>('selected', { default: null });
 
-const triggerSort = (column: TableColumn<DroneData>) => {
+// Sort state lives here rather than on the column config, and rows are never
+// sorted in place: the engine replaces the row array every frame.
+const sortHeader = ref<string | null>(null);
+const sortDir = ref<1 | -1>(1);
+
+const toggleSort = (column: TableColumn<T>) => {
   if (!column.sort) return;
-  const fn = column.sort.sortFunc;
-
-  column.sort.direction = column.sort.direction === 'ASC' ? 'DESC' : 'ASC';
-
-  if (column.sort.direction === 'ASC') {
-    rows.value.sort(fn);
+  if (sortHeader.value === column.header) {
+    sortDir.value = sortDir.value === 1 ? -1 : 1;
   } else {
-    rows.value.sort((a, b) => -fn(a, b));
+    sortHeader.value = column.header;
+    sortDir.value = 1;
   }
 };
 
-const tableUsableWidth = ref<number>(150);
-onMounted(() => {
-  if (table.value instanceof HTMLElement) {
-    tableUsableWidth.value = table.value.clientWidth;
-    const base = Math.floor(tableUsableWidth.value / columns.value.length);
-    const rem = tableUsableWidth.value % columns.value.length;
-
-    columns.value.forEach((col, i) => {
-      col.width = base + (i < rem ? 1 : 0);
-    });
-  }
+const sortedRows = computed((): T[] => {
+  const fn = props.columns.find((c) => c.header === sortHeader.value)?.sort;
+  if (!fn) return props.rows;
+  return [...props.rows].sort((a, b) => sortDir.value * fn(a, b));
 });
+
+// Right-click selects the row too, like a Win95 list view.
+const onContextMenu = (event: MouseEvent, row: T) => {
+  selected.value = row.key;
+  emit('rowContextmenu', event, row);
+};
 </script>

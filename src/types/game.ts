@@ -1,5 +1,4 @@
 // Types shared by the engine and the UI. Kept out of the stores so engine code never imports pinia.
-import type { DroneType } from '@/engine/objects/ships/registry';
 
 export interface PlayerState {
   speed: number;
@@ -34,10 +33,11 @@ export interface Marker {
   key: string;
 }
 
+export type DroneStatus = 'LAUNCHED' | 'DOCKED';
+
 /** Snapshot of one of the player's drones, written by the engine every frame. */
 export interface DroneState {
   key: string;
-  type: DroneType;
-  health: number;
   cargo: number;
+  status: DroneStatus;
 }
