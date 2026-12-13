@@ -4,6 +4,7 @@
       <WindowFrame v-for="win in openWindows" :key="win.id" :title="win.title" @close="windowStore.close(win.id)">
         <component :is="win.component" v-bind="win.props" />
       </WindowFrame>
+      <ContextMenu class="z-1001" v-if="windowStore.contextMenu" :context-menu="windowStore.contextMenu" />
     </div>
   </Teleport>
 </template>
@@ -13,6 +14,7 @@ import WindowFrame from './WindowFrame.vue';
 import useWindowStore from '@/stores/window.ts';
 import { storeToRefs } from 'pinia';
 import { onMounted } from 'vue';
+import ContextMenu from './ContextMenu.vue';
 
 const windowStore = useWindowStore();
 

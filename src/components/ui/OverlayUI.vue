@@ -5,38 +5,24 @@
       v-for="m in gameStore.markers"
       :key="`${m.key}`"
       :style="{ left: `${m.x}px`, top: `${m.y}px` }"
-      @contextmenu.prevent.stop="uiStore.openMenu($event, m)"
+      @contextmenu.prevent.stop="openMarkerMenu($event, m)"
     >
       x <span class="text-[9px] text-white/50">{{ formatDistance(m.distance) }}</span>
     </div>
-    <ContextMenu />
   </div>
 </template>
 
 <script setup lang="ts">
-import ContextMenu from '@/components/ui/menu/ContextMenu.vue';
 import useGameStore from '@/stores/gameState';
-import { onBeforeUnmount, onMounted } from 'vue';
-import useUiStore from '@/stores/ui';
+import useWindowStore, { kindFromLabel } from '@/stores/window';
+import type { Marker } from '@/types/game';
 const gameStore = useGameStore();
-const uiStore = useUiStore();
-
+const windowStore = useWindowStore();
 const formatDistance = (num: number) =>
   num > 1000 ? `${(num / 1000).toFixed(1)}k` : num.toFixed(0);
 
-
-
-const onKeydown = (event: KeyboardEvent) => {
-  if (event.key === 'Escape') uiStore.closeMenu();
+const openMarkerMenu = (ev: MouseEvent, m: Marker) => {
+  const kind = kindFromLabel(m.label);
+  if (kind) windowStore.openContext(ev, kind, m.key);
 };
-
-onMounted(() => {
-  window.addEventListener('pointerdown',uiStore.closeMenu);
-  window.addEventListener('keydown', onKeydown);
-});
-
-onBeforeUnmount(() => {
-  window.removeEventListener('pointerdown', uiStore.closeMenu);
-  window.removeEventListener('keydown', onKeydown);
-});
 </script>
