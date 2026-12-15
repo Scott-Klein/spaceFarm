@@ -34,8 +34,8 @@
 
 <script setup lang="ts">
 import { ref } from 'vue';
-import type { ContextMenuItem } from '@/stores/window';
-import HorizontalSeparator from '../form/HorizontalSeparator.vue';
+import type { ContextMenuItem } from '@/components/ui/windows/ContextMenu/ContextMenu.ts';
+import HorizontalSeparator from '@/components/ui/form/HorizontalSeparator.vue';
 
 defineProps<{ items: ContextMenuItem[] }>();
 const emit = defineEmits<{ pick: [item: Extract<ContextMenuItem, { type: 'BUTTON' }>] }>();

@@ -11,13 +11,17 @@
 </template>
 <script setup lang="ts">
 import { computed, onBeforeUnmount, onMounted, ref } from 'vue';
-import useWindowStore, {
+import {
   MENUS,
   resolveMenu,
   type ContextMenu,
   type ContextMenuItem,
-} from '@/stores/window';
+} from '@/components/ui/windows/ContextMenu/ContextMenu.ts';
+
+
+
 import ContextMenuItems from './ContextMenuItems.vue';
+import useWindowStore from '@/stores/window.ts';
 
 const props = defineProps<{ contextMenu: ContextMenu }>();
 const windowStore = useWindowStore();
