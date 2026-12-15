@@ -14,7 +14,7 @@ import WindowFrame from './WindowFrame.vue';
 import useWindowStore from '@/stores/window.ts';
 import { storeToRefs } from 'pinia';
 import { onMounted } from 'vue';
-import ContextMenu from './ContextMenu.vue';
+import ContextMenu from '@/components/ui/windows/ContextMenu/ContextMenu.vue'
 
 const windowStore = useWindowStore();
 

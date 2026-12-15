@@ -14,7 +14,8 @@
 
 <script setup lang="ts">
 import useGameStore from '@/stores/gameState';
-import useWindowStore, { kindFromLabel } from '@/stores/window';
+import useWindowStore from '@/stores/window';
+import { kindFromLabel } from '@/types/windows';
 import type { Marker } from '@/types/game';
 const gameStore = useGameStore();
 const windowStore = useWindowStore();
