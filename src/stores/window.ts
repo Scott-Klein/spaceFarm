@@ -1,6 +1,7 @@
 import { defineStore } from 'pinia';
 import { computed, ref } from 'vue';
-import type { ContextMenu, EntityKind, MenuContext, windowTypes, Window } from '@/types/windows';
+import type { windowTypes, Window } from '@/types/windows';
+import type { ContextMenu, EntityKind, MenuContext } from '@/components/ui/windows/ContextMenu/ContextMenu';
 import { defaultWindows } from '@/types/windows';
 
 const useWindowStore = defineStore('windowStore', () => {

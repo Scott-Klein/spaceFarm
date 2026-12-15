@@ -15,7 +15,7 @@
 <script setup lang="ts">
 import useGameStore from '@/stores/gameState';
 import useWindowStore from '@/stores/window';
-import { kindFromLabel } from '@/types/windows';
+import { kindFromLabel } from '@/components/ui/windows/ContextMenu/ContextMenu';
 import type { Marker } from '@/types/game';
 const gameStore = useGameStore();
 const windowStore = useWindowStore();
