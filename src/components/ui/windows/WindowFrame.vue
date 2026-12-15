@@ -1,7 +1,7 @@
 <template>
   <div
     ref="frame"
-    class="bg-face shadow-raised p-0.75 text-ink inline-block pointer-events-auto"
+    class="bg-face fixed top-0 left-0 shadow-raised p-0.75 text-ink inline-block pointer-events-auto"
     :style="{ transform: `translate(${mouseX}px,${mouseY}px)` }"
   >
     <div
