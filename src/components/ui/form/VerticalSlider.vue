@@ -23,19 +23,19 @@
 defineProps<{ label: string }>();
 const model = defineModel<number>({ default: 0 });
 
-function setFromY(el: HTMLElement, clientY: number) {
+const setFromY = (el: HTMLElement, clientY: number) => {
   const r = el.getBoundingClientRect();
   const v = ((r.bottom - clientY) / r.height) * 100;
   model.value = Math.min(100, Math.max(0, v));
 }
 
-function onDown(e: PointerEvent) {
+const onDown = (e: PointerEvent) => {
   const el = e.currentTarget as HTMLElement;
   el.setPointerCapture(e.pointerId);
   setFromY(el, e.clientY);
 }
 
-function onMove(e: PointerEvent) {
+const onMove = (e: PointerEvent) => {
   const el = e.currentTarget as HTMLElement;
   if (el.hasPointerCapture(e.pointerId)) setFromY(el, e.clientY);
 }
