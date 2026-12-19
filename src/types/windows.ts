@@ -10,6 +10,7 @@ export interface Window {
   component: Component;
   props: Record<string, unknown>;
   open: boolean;
+  ui: 'green' | 'blue';
 }
 
 export const WINDOW_TYPES = ['DRONE', 'OVERVIEW', 'THRUST'] as const;
@@ -23,7 +24,7 @@ export const defaultWindows: Record<windowTypes, Window> = {
     type: 'DRONE',
     component: markRaw(WindowDrones),
     props: {},
-
+    ui: 'green',
     open: true,
   },
   OVERVIEW: {
@@ -32,6 +33,7 @@ export const defaultWindows: Record<windowTypes, Window> = {
     type: 'OVERVIEW',
     component: markRaw(WindowOverview),
     props: {},
+    ui: 'green',
     open: true
   },
   THRUST: {
@@ -40,6 +42,7 @@ export const defaultWindows: Record<windowTypes, Window> = {
     type: 'THRUST',
     component: markRaw(WindowEngine),
     props: {},
+    ui: 'blue',
     open: true
   }
 };

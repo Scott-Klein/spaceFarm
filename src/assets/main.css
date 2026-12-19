@@ -9,6 +9,7 @@
   --color-aux: #2f4a37;
   --color-desktop: #0d1110;
   --color-well: #1a1d1b;
+  --color-nav: #1d3050;
   --color-ink: #d4d8cf;
   --color-ink-dim: #979c92;
   --color-band-aux: #2f4a37;
@@ -23,6 +24,7 @@
   --shadow-pressed: inset 1px 1px #050605, inset -1px -1px #535953, inset 2px 2px #171a18;
   --shadow-shallow: inset 1px 1px #171a18, inset -1px -1px #535953;
 }
+
 @utility btn-lg {
   @apply bg-face text-ink font-ui font-normal text-xs leading-4 shadow-raised rounded-none
          inline-flex items-center gap-1.25 min-h-5.75 whitespace-nowrap;
@@ -39,6 +41,7 @@
     @apply text-ink-dim opacity-55;
   }
 }
+
 @utility fieldset {
   border: 1px solid var(--color-shadow);
   box-shadow:

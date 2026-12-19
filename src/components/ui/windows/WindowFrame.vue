@@ -6,6 +6,7 @@
   >
     <div
       class="flex items-center gap-1 h-5 pl-0.75 pr-0.5 bg-aux text-select-ink select-none"
+      :class="{'bg-aux': ui === 'green', 'bg-nav': ui === 'blue'}"
       @pointerdown="startDrag"
     >
       <div class="flex-1 font-narrow font-bold text-xs tracking-[.02em] whitespace-nowrap">
@@ -26,7 +27,7 @@ import { ref, onUnmounted, computed } from 'vue';
 import IconClose from '@/components/icons/IconClose.vue';
 import IconMaximise from '@/components/icons/IconMaximise.vue';
 import IconMinimise from '@/components/icons/IconMinimise.vue';
-const props = defineProps<{ title: string }>();
+const props = defineProps<{ title: string, ui: 'green' | 'blue' }>();
 const mouseX = ref<number>(0);
 const mouseY = ref<number>(0);
 const frame = ref<HTMLElement>();
