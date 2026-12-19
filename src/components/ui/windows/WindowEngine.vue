@@ -1,6 +1,7 @@
 <template>
-  <div>
-    <p>menu here</p>
+  <div class="text-xs grid gap-2">
+    <MenuBar />
+    <!-- buttons will go here-->
     <div class="fieldset m-px relative p-4">
       <p class="absolute -top-2 left-2 bg-face text-xs px-1 font-ui font-semibold">Main engine</p>
       <div class="flex gap-2">
@@ -19,5 +20,6 @@
 <script setup lang="ts">
 import { ref } from 'vue';
 import VerticalSlider from '../form/VerticalSlider.vue';
+import MenuBar from '../form/MenuBar.vue';
 const act = ref<number>(45);
 </script>
