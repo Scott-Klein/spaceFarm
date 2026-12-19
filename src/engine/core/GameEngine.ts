@@ -143,6 +143,8 @@ export default class GameEngine {
       // HERE IS EXACTLY WHERE WE WILL HIDE UNDETECTED OBJECTS FROM THE UI.
       // if(!isPlayerDetected(x) continue) or something like that
 
+      if (x.isPlayer) continue; // lets not show the player for the time being
+
       const dist = distance(x.position, this.player?.position || vec3(0, 0, 0));
       this.gameUi.markers.push({
         x: w2s.x,

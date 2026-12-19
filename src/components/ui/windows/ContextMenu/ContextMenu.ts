@@ -1,6 +1,6 @@
-import useGameStore from "@/stores/gameState";
+import useGameStore from '@/stores/gameState';
 
-export type MenuContext = 'world' | 'droneTable';
+export type MenuContext = 'world' | 'droneTable' | 'overview';
 interface Gate {
   in?: MenuContext[];
   when?: (t: MenuTarget) => boolean;
@@ -22,6 +22,9 @@ export const resolveMenu = (items: ContextMenuItem[], t: MenuTarget): ContextMen
   if (out[out.length - 1]?.type === 'DIVIDER') out.pop();
   return out;
 };
+
+export type EntityKind = 'DRONE' | 'ASTEROID' | 'SPACESTATION' | 'PLANET' | 'UNKNOWN';
+
 export interface MenuTarget {
   kind: EntityKind;
   key: string;
@@ -34,17 +37,20 @@ const KIND_BY_LABEL: Partial<Record<string, EntityKind>> = {
   Asteroid: 'ASTEROID',
 };
 export const kindFromLabel = (label: string): EntityKind | undefined => KIND_BY_LABEL[label];
-
+export const kindFromKey = (key: string): EntityKind => {
+  if (key.toLowerCase().includes('drone'.toLowerCase())) return 'DRONE';
+  if (key.toLowerCase().includes('planet'.toLowerCase())) return 'PLANET';
+  if (key.toLowerCase().includes('spaceStation'.toLowerCase())) return 'SPACESTATION';
+  if (key.toLowerCase().includes('asteroid'.toLowerCase())) return 'ASTEROID';
+  return 'UNKNOWN';
+};
 const isVisible = (item: ContextMenuItem, t: MenuTarget) =>
   (!item.in || item.in.includes(t.context)) && (!item.when || item.when(t));
-
-export type EntityKind = 'DRONE' | 'ASTEROID';
 
 export type ContextMenuItem =
   | ({ type: 'BUTTON'; label: string; onClick: (key: string) => void } & Gate)
   | ({ type: 'SUBMENU'; label: string; children: ContextMenuItem[] } & Gate)
   | ({ type: 'DIVIDER' } & Gate);
-
 
 /** The open menu: what was clicked and where. Items are resolved from MENUS at render time. */
 export interface ContextMenu {
@@ -52,7 +58,6 @@ export interface ContextMenu {
   x: number;
   y: number;
 }
-
 
 export const MENUS: Record<EntityKind, ContextMenuItem[]> = {
   DRONE: [
@@ -62,6 +67,19 @@ export const MENUS: Record<EntityKind, ContextMenuItem[]> = {
     { type: 'BUTTON', label: 'Watch', onClick: (t) => useGameStore().pushAction(t, 'WATCH') },
   ],
   ASTEROID: [
+    { type: 'BUTTON', label: 'Align to', onClick: (t) => useGameStore().pushManeuver(t, 'ALIGN') },
+    { type: 'BUTTON', label: 'Orbit', onClick: (t) => useGameStore().pushManeuver(t, 'ORBIT') },
+    { type: 'DIVIDER' },
+    { type: 'BUTTON', label: 'Watch', onClick: (t) => useGameStore().pushAction(t, 'WATCH') },
+  ],
+  PLANET: [
+    { type: 'BUTTON', label: 'Align to', onClick: (t) => useGameStore().pushManeuver(t, 'ALIGN') },
+    { type: 'BUTTON', label: 'Orbit', onClick: (t) => useGameStore().pushManeuver(t, 'ORBIT') },
+    { type: 'DIVIDER' },
+    { type: 'BUTTON', label: 'Watch', onClick: (t) => useGameStore().pushAction(t, 'WATCH') },
+  ],
+  UNKNOWN: [],
+  SPACESTATION: [
     { type: 'BUTTON', label: 'Align to', onClick: (t) => useGameStore().pushManeuver(t, 'ALIGN') },
     { type: 'BUTTON', label: 'Orbit', onClick: (t) => useGameStore().pushManeuver(t, 'ORBIT') },
     { type: 'DIVIDER' },
