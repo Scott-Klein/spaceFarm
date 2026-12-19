@@ -23,5 +23,6 @@ const { openWindows } = storeToRefs(windowStore);
 onMounted(()=> {
   windowStore.createWindow('DRONE');
   windowStore.createWindow('OVERVIEW');
+  windowStore.createWindow('THRUST');
 })
 </script>

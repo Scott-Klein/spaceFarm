@@ -39,7 +39,12 @@
     @apply text-ink-dim opacity-55;
   }
 }
-
+@utility fieldset {
+  border: 1px solid var(--color-shadow);
+  box-shadow:
+    1px 1px 0 var(--color-highlight),
+    /* outside, bottom-right */ inset 1px 1px 0 var(--color-highlight); /* inside, top-left */
+}
 @utility btn-sm {
   @apply bg-face shadow-raised rounded-none w-4 h-3.5 p-0 grid place-items-center;
 
