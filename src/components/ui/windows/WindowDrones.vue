@@ -28,7 +28,7 @@ import IconDeploy from '@/components/icons/IconDeploy.vue';
 import HorizontalSeparator from '../form/HorizontalSeparator.vue';
 import IconRecall from '@/components/icons/IconRecall.vue';
 import DataTable from '../form/DataTable.vue';
-import { droneColumns } from '../DroneTableSetup';
+import { droneColumns } from './DroneTableSetup.ts';
 import useGameStore from '@/stores/gameState';
 import useWindowStore from '@/stores/window';
 import type { DroneState } from '@/types/game';
