@@ -139,7 +139,10 @@ export default class GameEngine {
     for (const [key, x] of this.gameObjects) {
       if (x.hideFromInterface) continue; // hidden objects shouldnt go on the ui.
       const w2s = this.cameraController.world2Screen(x.position);
-      if (w2s.behindCamera) continue;
+
+      // HERE IS EXACTLY WHERE WE WILL HIDE UNDETECTED OBJECTS FROM THE UI.
+      // if(!isPlayerDetected(x) continue) or something like that
+
       const dist = distance(x.position, this.player?.position || vec3(0, 0, 0));
       this.gameUi.markers.push({
         x: w2s.x,

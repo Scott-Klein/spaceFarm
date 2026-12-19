@@ -3,10 +3,9 @@
     <canvas
       ref="canvasRef"
       touch-action="none"
-      class="h-full flex-5 min-h-0 min-w-0 outline-none absolute inset-0 w-full h-full outline-none"
+      class="h-full flex-5 min-h-0 min-w-0 outline-none absolute inset-0 w-full"
     ></canvas>
     <OverlayUI />
-    <OverviewWindow />
     <FpsCounter />
     <ShipStatus />
     <ShipUi />
@@ -25,7 +24,6 @@ import FpsCounter from '@/components/ui/FpsCounter.vue';
 import CameraToggle from '@/components/ui/CameraToggle.vue';
 import ShipStatus from '@/components/ui/ship/ShipStatus.vue';
 import OverlayUI from '@/components/ui/OverlayUI.vue';
-import OverviewWindow from '@/components/ui/OverviewWindow.vue';
 import SpeedoMeter from '@/components/ui/SpeedoMeter.vue';
 const canvasRef = ref<HTMLCanvasElement | null>(null);
 const gameStore = useGameStore();
