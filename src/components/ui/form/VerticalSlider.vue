@@ -15,7 +15,7 @@
         :style="{ bottom: `${model}%` }"
       />
     </div>
-    <div class="col-start-2 justify-self-center text-[10px] pt-px">{{ label }}</div>
+    <div class="col-start-2 justify-self-center text-[10px] pt-2">{{ label }}</div>
   </div>
 </template>
 
