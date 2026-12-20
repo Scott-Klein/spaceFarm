@@ -11,6 +11,7 @@ export interface Window {
   component: Component;
   props: Record<string, unknown>;
   open: boolean;
+  minimised?: boolean;
   ui: 'green' | 'blue';
 }
 

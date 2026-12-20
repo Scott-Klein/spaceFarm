@@ -4,20 +4,13 @@
     class="bg-face fixed top-0 left-0 shadow-raised p-0.75 text-ink inline-block pointer-events-auto"
     :style="{ transform: `translate(${mouseX}px,${mouseY}px)` }"
   >
-    <div
-      class="flex items-center gap-1 h-5 pl-0.75 pr-0.5 bg-aux text-select-ink select-none"
-      :class="{'bg-aux': ui === 'green', 'bg-nav': ui === 'blue'}"
-      @pointerdown="startDrag"
-    >
-      <div class="flex-1 font-narrow font-bold text-xs tracking-[.02em] whitespace-nowrap">
-        {{ title }}
-      </div>
-      <button class="btn-sm" @pointerdown.stop @click="close"><IconMinimise :size="8" /></button>
+    <WindowTitleBar :title="title" :ui="ui" @pointerdown="startDrag">
+      <button class="btn-sm" @pointerdown.stop @click="minimise"><IconMinimise :size="8" /></button>
       <button class="btn-sm" @pointerdown.stop @click="close"><IconMaximise :size="9" /></button>
       <button class="btn-sm ml-0.5" @pointerdown.stop @click="close">
         <IconClose :size="8" />
       </button>
-    </div>
+    </WindowTitleBar>
     <slot />
   </div>
 </template>
@@ -27,12 +20,13 @@ import { ref, onUnmounted, computed } from 'vue';
 import IconClose from '@/components/icons/IconClose.vue';
 import IconMaximise from '@/components/icons/IconMaximise.vue';
 import IconMinimise from '@/components/icons/IconMinimise.vue';
+import WindowTitleBar from './WindowTitleBar.vue';
 const props = defineProps<{ title: string, ui: 'green' | 'blue' }>();
 const mouseX = ref<number>(0);
 const mouseY = ref<number>(0);
 const frame = ref<HTMLElement>();
 const grabOffset = ref<[number, number]>([0, 0]);
-const emit = defineEmits(['close']);
+const emit = defineEmits(['close', 'minimise']);
 
 const windowPos = computed(() => {
   return { x: mouseX.value, y: mouseY.value };
@@ -40,6 +34,10 @@ const windowPos = computed(() => {
 
 const close = () => {
   emit('close');
+};
+
+const minimise = () => {
+  emit('minimise');
 };
 
 const pointerMove = (ev: PointerEvent) => {
