@@ -29,6 +29,8 @@ const useGameStore = defineStore('game', () => {
     yaw: 0,
   });
 
+  const throttleDemand = ref<number>(0);
+
   const maneuverQueue = ref<ManeuverCommand[]>([]);
   const actionQueue = ref<ActionCommand[]>([]);
   const dockedDrones = ref<DroneState[]>([]);
@@ -41,18 +43,6 @@ const useGameStore = defineStore('game', () => {
   // Camera state
   const cameraMode = ref<CameraMode>('free');
 
-  // Update methods called by game engine
-  const updatePlayerSpeed = (speed: number) => {
-    player.value.speed = speed;
-  }
-
-  const updatePlayerMaxSpeed = (maxSpeed: number) => {
-    player.value.maxSpeed = maxSpeed;
-  }
-
-  const updatePlayerThrottle = (throttle: number) => {
-    player.value.throttle = throttle;
-  }
 
   const droneMapToDroneState = (
     whateverMap: ReadonlyMap<string, Drone>,
@@ -134,11 +124,9 @@ const useGameStore = defineStore('game', () => {
     launchedDrones,
     dockedDrones,
     drones,
+    throttleDemand,
     updateDockedDrones,
     updateLaunchedDrones,
-    updatePlayerSpeed,
-    updatePlayerMaxSpeed,
-    updatePlayerThrottle,
     updatePlayerOrientation,
     updatePlayerState,
     setCameraMode,
