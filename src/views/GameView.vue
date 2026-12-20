@@ -9,7 +9,6 @@
     <FpsCounter />
     <ShipStatus />
     <ShipUi />
-    <CameraToggle />
     <SpeedoMeter />
   </div>
 </template>
@@ -21,7 +20,6 @@ import { GameEngine, SceneBuilder } from '@/engine';
 import useGameStore from '@/stores/gameState';
 import ShipUi from '@/components/ui/ship/ShipUi.vue';
 import FpsCounter from '@/components/ui/FpsCounter.vue';
-import CameraToggle from '@/components/ui/CameraToggle.vue';
 import ShipStatus from '@/components/ui/ship/ShipStatus.vue';
 import OverlayUI from '@/components/ui/OverlayUI.vue';
 import SpeedoMeter from '@/components/ui/SpeedoMeter.vue';
@@ -42,13 +40,6 @@ onMounted(async () => {
 
       gameEngine.setStateUpdateCallback((state) => {
         gameStore.updatePlayerState(state);
-      });
-
-      const inputManager = gameEngine.getInputManager();
-      inputManager.onCommand('toggleCamera', () => {
-        if (inputManager.wasCommandJustPressed('toggleCamera')) {
-          gameStore.toggleCameraMode();
-        }
       });
 
       const sceneBuilder = new SceneBuilder(gameEngine);

@@ -1,14 +1,14 @@
 import type { FlightInput } from '@/engine/systems/FlightSystem';
-import type InputManager from '@/engine/core/InputManager';
 import ShipController from './ShipController';
+import type { InputControls } from './humanControls/ports/InputControls';
 
 export default class HumanShipController extends ShipController {
-  private inputManager: InputManager;
+  private inputManager: InputControls;
 
   private currentThrottle: number = 0;
   private throttleChangeRate: number = 0.0005;
 
-  constructor(inputManager: InputManager) {
+  constructor(inputManager: InputControls) {
     super();
     this.inputManager = inputManager;
   }

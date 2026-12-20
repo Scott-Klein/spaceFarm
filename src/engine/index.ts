@@ -8,7 +8,7 @@ export { default as FlightSystem } from './systems/FlightSystem';
 export { default as SceneBuilder } from './core/SceneBuilder';
 export { default as AIController } from './controllers/AIController';
 export { default as MultiplayerController } from './controllers/MultiplayerController';
-export type { KeyCommand } from './core/InputManager';
+export type { KeyCommand } from '@/engine/controllers/humanControls/ports/InputControls';
 export type { ControlInput } from './controllers/Controller';
 export type { FlightInput } from './systems/FlightSystem';
 export type { AIBehavior } from './controllers/AIController';

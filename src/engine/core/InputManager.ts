@@ -1,17 +1,4 @@
-export type KeyCommand =
-  | 'forward'
-  | 'backward'
-  | 'left'
-  | 'right'
-  | 'up'
-  | 'down'
-  | 'rollLeft'
-  | 'rollRight'
-  | 'pitchUp'
-  | 'pitchDown'
-  | 'yawLeft'
-  | 'yawRight'
-  | 'toggleCamera';
+import type { KeyCommand } from '@/engine/controllers/humanControls/ports/InputControls';
 
 export default class InputManager {
   private keysPressed = new Set<string>();
@@ -46,10 +33,9 @@ export default class InputManager {
     // Camera toggle - C
     this.keyBindings.set('c', 'toggleCamera');
 
-    
     // attach listeners, disposed of in dispose!
     window.addEventListener('keydown', this.handleKeyDown);
-    window.addEventListener('keyup', this.handleKeyUp)
+    window.addEventListener('keyup', this.handleKeyUp);
   }
 
   isCommandActive(command: KeyCommand): boolean {
@@ -111,6 +97,6 @@ export default class InputManager {
 
   dispose(): void {
     window.removeEventListener('keydown', this.handleKeyUp);
-    window.removeEventListener('keyup', this.handleKeyUp)
+    window.removeEventListener('keyup', this.handleKeyUp);
   }
 }

@@ -1,6 +1,5 @@
 import GameObject from './GameObject';
 import CameraController from '@/engine/systems/CameraController';
-import InputManager from './InputManager';
 import useGameStore from '@/stores/gameState';
 import { onBeforeRender, vec3 } from '@babylonjs/lite';
 import LightSystem from '@/engine/systems/LightSystem';
@@ -10,6 +9,10 @@ import ShipController from '@/engine/controllers/ShipController';
 import { setGameEngine } from '@/utils/globals';
 import type { ManeuverType } from '@/types/game';
 import Drone from '../objects/ships/Drone';
+import type { InputControls } from '../controllers/humanControls/ports/InputControls';
+import CompositeHumanControls from '../controllers/humanControls/adapters/CompositeHumanControls';
+import UiControls from '../controllers/humanControls/adapters/UiControls';
+import KeyboardControls from '../controllers/humanControls/adapters/KeyboardControls';
 type GameStore = ReturnType<typeof useGameStore>;
 
 // Type for the store update callback
@@ -27,7 +30,7 @@ export default class GameEngine {
 
   public lightSystem: LightSystem;
   private cameraController: CameraController;
-  private inputManager: InputManager;
+  private inputManager: InputControls;
   private gameObjects: Map<string, GameObject> = new Map<string, GameObject>();
   private player: Spaceship | null = null;
   private selectedObject: GameObject | null = null;
@@ -44,7 +47,9 @@ export default class GameEngine {
 
   constructor() {
     this.cameraController = new CameraController();
-    this.inputManager = new InputManager();
+    const uic = new UiControls(this.gameUi);
+    const hc = new KeyboardControls();
+    this.inputManager = new CompositeHumanControls([uic, hc]);
     this.lightSystem = new LightSystem();
     this.setupGameLoop();
 
@@ -210,7 +215,7 @@ export default class GameEngine {
     return this.selectedObject;
   }
 
-  getInputManager(): InputManager {
+  getInputManager(): InputControls {
     return this.inputManager;
   }
 
