@@ -1,6 +1,6 @@
 <template>
   <div class="text-xs">
-    <MenuBar />
+    <MenuBar :menus="menus" />
     <div class="flex gap-0.5">
       <button class="btn-lg"><IconDeploy :size="8" /> Deploy</button>
       <button class="btn-lg"><IconRecall :size="8" />Recall</button>
@@ -24,9 +24,12 @@ import useGameStore from '@/stores/gameState';
 import useWindowStore from '@/stores/window';
 import type { DroneState } from '@/types/game';
 import MenuBar from '../form/MenuBar.vue';
+import type { Menu } from '../form/MenuSetup';
 
 const game = useGameStore();
 const windowStore = useWindowStore();
+
+const menus: Menu[] = [{ label: 'File' }, { label: 'Edit' }, { label: 'View' }, { label: 'Help' }];
 
 /** Key of the selected drone, for Deploy/Recall/Hold to act on. */
 const selectedKey = ref<string | null>(null);

@@ -1,6 +1,6 @@
 <template>
   <div class="text-xs grid gap-2">
-    <MenuBar />
+    <MenuBar :menus="menus" />
     <!-- buttons will go here-->
     <div class="fieldset m-px relative p-4">
       <p class="absolute -top-2 left-2 bg-face text-xs px-1 font-ui font-semibold">Main engine</p>
@@ -25,7 +25,11 @@ import { computed } from 'vue';
 import useGameStore from '@/stores/gameState.ts';
 import VerticalSlider from '../form/VerticalSlider.vue';
 import MenuBar from '../form/MenuBar.vue';
+import type { Menu } from '../form/MenuSetup';
 import { storeToRefs } from 'pinia';
+
+const menus: Menu[] = [{ label: 'File' }, { label: 'Edit' }, { label: 'View' }, { label: 'Help' }];
+
 const gameStore = useGameStore();
 const { throttleDemand } = storeToRefs(gameStore);
 const smoothThrottle = computed(() => {
