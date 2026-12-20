@@ -11,7 +11,7 @@ export default abstract class GameObject {
   private controller: Controller<this> | null = null;
   private lastInput: ControlInput | null = null;
   public hideFromInterface = false;
-  
+
   constructor() {
     this.position = { x: 0, y: 0, z: 0};
     this.orientation = { x: 0, y: 0, z: 0, w: 1 }; // identity quaternion, no transforms yet
@@ -54,6 +54,7 @@ export default abstract class GameObject {
   // Controller possession system
   possess(controller: Controller<this>): void {
     this.controller = controller;
+    this.lastInput = null;
     controller.possess(this);
   }
 

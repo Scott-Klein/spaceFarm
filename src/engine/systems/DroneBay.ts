@@ -35,6 +35,12 @@ export default class DroneBay {
     // TODO: launch from a bay node on the owner's model rather than its centre
     d.position = { ...this.owner.position };
     d.orientation = { ...this.owner.orientation };
+    const flight = d.getFlightSystem();
+
+    // reset the flight system clean for this launch
+    flight.reset();
+    flight.setOrientation(this.owner.orientation);
+    flight.setVelocity(this.owner.getVelocity());
     d.possess(new AIShipController());
 
     try {
