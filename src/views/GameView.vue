@@ -7,9 +7,6 @@
     ></canvas>
     <OverlayUI />
     <FpsCounter />
-    <ShipStatus />
-    <ShipUi />
-    <SpeedoMeter />
   </div>
 </template>
 
@@ -18,11 +15,8 @@ import { ref, onMounted, onUnmounted } from 'vue';
 import setupBabylonScene from '@/composables/useBabylonScene';
 import { GameEngine, SceneBuilder } from '@/engine';
 import useGameStore from '@/stores/gameState';
-import ShipUi from '@/components/ui/ship/ShipUi.vue';
 import FpsCounter from '@/components/ui/FpsCounter.vue';
-import ShipStatus from '@/components/ui/ship/ShipStatus.vue';
 import OverlayUI from '@/components/ui/OverlayUI.vue';
-import SpeedoMeter from '@/components/ui/SpeedoMeter.vue';
 const canvasRef = ref<HTMLCanvasElement | null>(null);
 const gameStore = useGameStore();
 let babylonSetupResult: Awaited<ReturnType<typeof setupBabylonScene>>;
